@@ -16,13 +16,13 @@
 <line x1="51.8" x2="768" y1="104" y2="104" stroke="#eaeef2" stroke-width="1"/>
 <text x="43.8" y="108" font-size="11" fill="#6e7781" text-anchor="end">150</text>
 <text x="51.8" y="286" font-size="11" fill="#6e7781">Nov 1, 2026</text>
-<text x="189.5" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 6</text>
-<text x="327.3" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 11</text>
-<text x="492.5" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 17</text>
-<text x="630.3" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 22</text>
-<text x="768" y="286" font-size="11" fill="#6e7781" text-anchor="end">Nov 27</text>
-<path d="M51.8 261.9 L79.3 262.9 L106.9 261.9 L134.4 262.9 L162 261.9 L189.5 262.9 L217.1 262.9 L244.6 259.7 L272.2 254.4 L299.7 248 L327.3 252.3 L354.8 257.6 L382.4 255.5 L409.9 259.7 L437.4 259.7 L465 257.6 L492.5 251.2 L520.1 248 L547.6 254.4 L575.2 254.4 L602.7 257.6 L630.3 258.7 L657.8 261.9 L685.4 258.7 L712.9 259.7 L740.5 259.7 L768 260.8" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="768" cy="260.8" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<path d="M51.8 259.7 L79.3 252.3 L106.9 249.1 L134.4 243.7 L162 239.5 L189.5 254.4 L217.1 261.9 L244.6 258.7 L272.2 251.2 L299.7 232 L327.3 219.2 L354.8 228.8 L382.4 237.3 L409.9 226.7 L437.4 251.2 L465 217.1 L492.5 212.8 L520.1 156.3 L547.6 182.9 L575.2 218.1 L602.7 178.7 L630.3 193.6 L657.8 218.1 L685.4 248 L712.9 253.3 L740.5 260.8 L768 262.9" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="768" cy="262.9" r="4" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="184.4" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 6</text>
+<text x="343.6" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 12</text>
+<text x="476.2" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 17</text>
+<text x="635.4" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 23</text>
+<text x="768" y="286" font-size="11" fill="#6e7781" text-anchor="end">Nov 28</text>
+<path d="M51.8 261.9 L78.3 262.9 L104.9 261.9 L131.4 262.9 L157.9 261.9 L184.4 262.9 L211 262.9 L237.5 259.7 L264 254.4 L290.5 248 L317.1 252.3 L343.6 257.6 L370.1 255.5 L396.6 259.7 L423.2 259.7 L449.7 257.6 L476.2 251.2 L502.7 248 L529.3 254.4 L555.8 254.4 L582.3 257.6 L608.8 258.7 L635.4 261.9 L661.9 258.7 L688.4 259.7 L714.9 259.7 L741.5 260.8 L768 259.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="768" cy="259.7" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<path d="M51.8 259.7 L78.3 252.3 L104.9 249.1 L131.4 243.7 L157.9 239.5 L184.4 254.4 L211 261.9 L237.5 258.7 L264 251.2 L290.5 232 L317.1 219.2 L343.6 228.8 L370.1 237.3 L396.6 226.7 L423.2 251.2 L449.7 217.1 L476.2 212.8 L502.7 156.3 L529.3 182.9 L555.8 218.1 L582.3 178.7 L608.8 193.6 L635.4 218.1 L661.9 248 L688.4 253.3 L714.9 260.8 L741.5 262.9 L768 253.3" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="768" cy="253.3" r="4" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
 </svg>
