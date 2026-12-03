@@ -6,7 +6,7 @@
   "url": "https://github.com/Affid/modular-av",
   "bugs": "https://github.com/Affid/modular-av/issues",
   "license": "LICENSE",
-  "compatibility": { "minimum": "14", "verified": "14.369" },
+  "compatibility": { "minimum": "14", "verified": "14.371" },
   "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
   "relationships": {
     "requires": [
