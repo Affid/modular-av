@@ -13,7 +13,7 @@
   "license": "LICENSE",
   "compatibility": {
     "minimum": "14",
-    "verified": "14.369"
+    "verified": "14.371"
   },
   "esmodules": ["modular-av.js"],
   "socket": true,
