@@ -15,68 +15,68 @@
 <text x="436" y="82" font-size="12" fill="#9198a1">Starter set</text>
 <text x="194" y="120" font-size="12" fill="#9198a1" text-anchor="end">Core</text>
 <rect x="204" y="110" width="412" height="12" rx="2" fill="#3987e5"/>
-<text x="624" y="120" font-size="12" font-weight="600" fill="#f0f6fc">271<tspan dx="8" font-weight="400" fill="#3fb950">+36 in 7 days</tspan></text>
+<text x="624" y="120" font-size="12" font-weight="600" fill="#f0f6fc">276<tspan dx="8" font-weight="400" fill="#3fb950">+32 in 7 days</tspan></text>
 <text x="194" y="156" font-size="12" fill="#9198a1" text-anchor="end">LiveKit</text>
-<rect x="204" y="146" width="282.8" height="12" rx="2" fill="#d95926"/>
-<text x="494.8" y="156" font-size="12" font-weight="600" fill="#f0f6fc">186<tspan dx="8" font-weight="400" fill="#3fb950">+20 in 7 days</tspan></text>
+<rect x="204" y="146" width="285.1" height="12" rx="2" fill="#d95926"/>
+<text x="497.1" y="156" font-size="12" font-weight="600" fill="#f0f6fc">191<tspan dx="8" font-weight="400" fill="#3fb950">+20 in 7 days</tspan></text>
 <text x="194" y="182" font-size="12" fill="#9198a1" text-anchor="end">P2P</text>
-<rect x="204" y="172" width="211.3" height="12" rx="2" fill="#d95926"/>
-<text x="423.3" y="182" font-size="12" font-weight="600" fill="#f0f6fc">139<tspan dx="8" font-weight="400" fill="#3fb950">+18 in 7 days</tspan></text>
+<rect x="204" y="172" width="210.5" height="12" rx="2" fill="#d95926"/>
+<text x="422.5" y="182" font-size="12" font-weight="600" fill="#f0f6fc">141<tspan dx="8" font-weight="400" fill="#3fb950">+15 in 7 days</tspan></text>
 <text x="194" y="208" font-size="12" fill="#9198a1" text-anchor="end">Jitsi</text>
-<rect x="204" y="198" width="141.4" height="12" rx="2" fill="#d95926"/>
-<text x="353.4" y="208" font-size="12" font-weight="600" fill="#f0f6fc">93<tspan dx="8" font-weight="400" fill="#3fb950">+10 in 7 days</tspan></text>
+<rect x="204" y="198" width="138.8" height="12" rx="2" fill="#d95926"/>
+<text x="350.8" y="208" font-size="12" font-weight="600" fill="#f0f6fc">93<tspan dx="8" font-weight="400" fill="#3fb950">+7 in 7 days</tspan></text>
 <text x="194" y="234" font-size="12" fill="#9198a1" text-anchor="end">Krisp for LiveKit Cloud</text>
-<rect x="204" y="224" width="95.8" height="12" rx="2" fill="#d95926"/>
-<text x="307.8" y="234" font-size="12" font-weight="600" fill="#f0f6fc">63<tspan dx="8" font-weight="400" fill="#3fb950">+8 in 7 days</tspan></text>
+<rect x="204" y="224" width="94" height="12" rx="2" fill="#d95926"/>
+<text x="306" y="234" font-size="12" font-weight="600" fill="#f0f6fc">63<tspan dx="8" font-weight="400" fill="#3fb950">+6 in 7 days</tspan></text>
 <text x="194" y="270" font-size="12" fill="#9198a1" text-anchor="end">Dock</text>
-<rect x="204" y="260" width="372.5" height="12" rx="2" fill="#199e70"/>
-<text x="584.5" y="270" font-size="12" font-weight="600" fill="#f0f6fc">245<tspan dx="8" font-weight="400" fill="#3fb950">+34 in 7 days</tspan></text>
+<rect x="204" y="260" width="373.2" height="12" rx="2" fill="#199e70"/>
+<text x="585.2" y="270" font-size="12" font-weight="600" fill="#f0f6fc">250<tspan dx="8" font-weight="400" fill="#3fb950">+31 in 7 days</tspan></text>
 <text x="194" y="296" font-size="12" fill="#9198a1" text-anchor="end">Vines theme</text>
-<rect x="204" y="286" width="133.8" height="12" rx="2" fill="#199e70"/>
-<text x="345.8" y="296" font-size="12" font-weight="600" fill="#f0f6fc">88<tspan dx="8" font-weight="400" fill="#3fb950">+7 in 7 days</tspan></text>
+<rect x="204" y="286" width="132.9" height="12" rx="2" fill="#199e70"/>
+<text x="344.9" y="296" font-size="12" font-weight="600" fill="#f0f6fc">89<tspan dx="8" font-weight="400" fill="#3fb950">+5 in 7 days</tspan></text>
 <text x="194" y="322" font-size="12" fill="#9198a1" text-anchor="end">Scrolls theme</text>
-<rect x="204" y="312" width="12.2" height="12" rx="2" fill="#199e70"/>
-<text x="224.2" y="322" font-size="12" font-weight="600" fill="#f0f6fc">8<tspan dx="8" font-weight="400" fill="#3fb950">+4 in 7 days</tspan></text>
+<rect x="204" y="312" width="13.4" height="12" rx="2" fill="#199e70"/>
+<text x="225.4" y="322" font-size="12" font-weight="600" fill="#f0f6fc">9<tspan dx="8" font-weight="400" fill="#3fb950">+5 in 7 days</tspan></text>
 <text x="194" y="348" font-size="12" fill="#9198a1" text-anchor="end">Plates theme</text>
-<rect x="204" y="338" width="12.2" height="12" rx="2" fill="#199e70"/>
-<text x="224.2" y="348" font-size="12" font-weight="600" fill="#f0f6fc">8<tspan dx="8" font-weight="400" fill="#3fb950">+3 in 7 days</tspan></text>
+<rect x="204" y="338" width="13.4" height="12" rx="2" fill="#199e70"/>
+<text x="225.4" y="348" font-size="12" font-weight="600" fill="#f0f6fc">9<tspan dx="8" font-weight="400" fill="#3fb950">+4 in 7 days</tspan></text>
 <text x="194" y="374" font-size="12" fill="#9198a1" text-anchor="end">Strongbox theme</text>
-<rect x="204" y="364" width="12.2" height="12" rx="2" fill="#199e70"/>
-<text x="224.2" y="374" font-size="12" font-weight="600" fill="#f0f6fc">8<tspan dx="8" font-weight="400" fill="#3fb950">+3 in 7 days</tspan></text>
+<rect x="204" y="364" width="13.4" height="12" rx="2" fill="#199e70"/>
+<text x="225.4" y="374" font-size="12" font-weight="600" fill="#f0f6fc">9<tspan dx="8" font-weight="400" fill="#3fb950">+4 in 7 days</tspan></text>
 <text x="194" y="400" font-size="12" fill="#9198a1" text-anchor="end">Hides theme</text>
-<rect x="204" y="390" width="10.6" height="12" rx="2" fill="#199e70"/>
-<text x="222.6" y="400" font-size="12" font-weight="600" fill="#f0f6fc">7<tspan dx="8" font-weight="400" fill="#3fb950">+3 in 7 days</tspan></text>
+<rect x="204" y="390" width="11.9" height="12" rx="2" fill="#199e70"/>
+<text x="223.9" y="400" font-size="12" font-weight="600" fill="#f0f6fc">8<tspan dx="8" font-weight="400" fill="#3fb950">+4 in 7 days</tspan></text>
 <text x="194" y="426" font-size="12" fill="#9198a1" text-anchor="end">Mirrors theme</text>
-<rect x="204" y="416" width="10.6" height="12" rx="2" fill="#199e70"/>
-<text x="222.6" y="426" font-size="12" font-weight="600" fill="#f0f6fc">7<tspan dx="8" font-weight="400" fill="#3fb950">+3 in 7 days</tspan></text>
+<rect x="204" y="416" width="11.9" height="12" rx="2" fill="#199e70"/>
+<text x="223.9" y="426" font-size="12" font-weight="600" fill="#f0f6fc">8<tspan dx="8" font-weight="400" fill="#3fb950">+4 in 7 days</tspan></text>
 <text x="194" y="452" font-size="12" fill="#9198a1" text-anchor="end">Spaceship theme</text>
-<rect x="204" y="442" width="4.6" height="12" rx="2" fill="#199e70"/>
-<text x="216.6" y="452" font-size="12" font-weight="600" fill="#f0f6fc">3<tspan dx="8" font-weight="400" fill="#9198a1">0 in 7 days</tspan></text>
+<rect x="204" y="442" width="6" height="12" rx="2" fill="#199e70"/>
+<text x="218" y="452" font-size="12" font-weight="600" fill="#f0f6fc">4<tspan dx="8" font-weight="400" fill="#3fb950">+1 in 7 days</tspan></text>
 <text x="194" y="488" font-size="12" fill="#9198a1" text-anchor="end">Noise cancellation</text>
-<rect x="204" y="478" width="252.4" height="12" rx="2" fill="#c98500"/>
-<text x="464.4" y="488" font-size="12" font-weight="600" fill="#f0f6fc">166<tspan dx="8" font-weight="400" fill="#3fb950">+21 in 7 days</tspan></text>
+<rect x="204" y="478" width="252.3" height="12" rx="2" fill="#c98500"/>
+<text x="464.3" y="488" font-size="12" font-weight="600" fill="#f0f6fc">169<tspan dx="8" font-weight="400" fill="#3fb950">+21 in 7 days</tspan></text>
 <text x="194" y="514" font-size="12" fill="#9198a1" text-anchor="end">Camera background</text>
-<rect x="204" y="504" width="234.1" height="12" rx="2" fill="#c98500"/>
-<text x="446.1" y="514" font-size="12" font-weight="600" fill="#f0f6fc">154<tspan dx="8" font-weight="400" fill="#3fb950">+19 in 7 days</tspan></text>
+<rect x="204" y="504" width="232.9" height="12" rx="2" fill="#c98500"/>
+<text x="444.9" y="514" font-size="12" font-weight="600" fill="#f0f6fc">156<tspan dx="8" font-weight="400" fill="#3fb950">+17 in 7 days</tspan></text>
 <text x="194" y="540" font-size="12" fill="#9198a1" text-anchor="end">Audio mixer</text>
-<rect x="204" y="530" width="132.3" height="12" rx="2" fill="#c98500"/>
-<text x="344.3" y="540" font-size="12" font-weight="600" fill="#f0f6fc">87<tspan dx="8" font-weight="400" fill="#3fb950">+19 in 7 days</tspan></text>
+<rect x="204" y="530" width="132.9" height="12" rx="2" fill="#c98500"/>
+<text x="344.9" y="540" font-size="12" font-weight="600" fill="#f0f6fc">89<tspan dx="8" font-weight="400" fill="#3fb950">+17 in 7 days</tspan></text>
 <text x="194" y="566" font-size="12" fill="#9198a1" text-anchor="end">Reverb</text>
-<rect x="204" y="556" width="100.3" height="12" rx="2" fill="#c98500"/>
-<text x="312.3" y="566" font-size="12" font-weight="600" fill="#f0f6fc">66<tspan dx="8" font-weight="400" fill="#3fb950">+11 in 7 days</tspan></text>
+<rect x="204" y="556" width="100" height="12" rx="2" fill="#c98500"/>
+<text x="312" y="566" font-size="12" font-weight="600" fill="#f0f6fc">67<tspan dx="8" font-weight="400" fill="#3fb950">+8 in 7 days</tspan></text>
 <text x="194" y="592" font-size="12" fill="#9198a1" text-anchor="end">Echo</text>
-<rect x="204" y="582" width="95.8" height="12" rx="2" fill="#c98500"/>
-<text x="307.8" y="592" font-size="12" font-weight="600" fill="#f0f6fc">63<tspan dx="8" font-weight="400" fill="#3fb950">+14 in 7 days</tspan></text>
+<rect x="204" y="582" width="95.5" height="12" rx="2" fill="#c98500"/>
+<text x="307.5" y="592" font-size="12" font-weight="600" fill="#f0f6fc">64<tspan dx="8" font-weight="400" fill="#3fb950">+12 in 7 days</tspan></text>
 <text x="194" y="618" font-size="12" fill="#9198a1" text-anchor="end">Mic boost</text>
-<rect x="204" y="608" width="86.7" height="12" rx="2" fill="#c98500"/>
-<text x="298.7" y="618" font-size="12" font-weight="600" fill="#f0f6fc">57<tspan dx="8" font-weight="400" fill="#3fb950">+13 in 7 days</tspan></text>
+<rect x="204" y="608" width="88.1" height="12" rx="2" fill="#c98500"/>
+<text x="300.1" y="618" font-size="12" font-weight="600" fill="#f0f6fc">59<tspan dx="8" font-weight="400" fill="#3fb950">+12 in 7 days</tspan></text>
 <text x="194" y="644" font-size="12" fill="#9198a1" text-anchor="end">Radio</text>
 <rect x="204" y="634" width="85.1" height="12" rx="2" fill="#c98500"/>
-<text x="297.1" y="644" font-size="12" font-weight="600" fill="#f0f6fc">56<tspan dx="8" font-weight="400" fill="#3fb950">+11 in 7 days</tspan></text>
+<text x="297.1" y="644" font-size="12" font-weight="600" fill="#f0f6fc">57<tspan dx="8" font-weight="400" fill="#3fb950">+11 in 7 days</tspan></text>
 <text x="194" y="670" font-size="12" fill="#9198a1" text-anchor="end">EQ</text>
-<rect x="204" y="660" width="76" height="12" rx="2" fill="#c98500"/>
-<text x="288" y="670" font-size="12" font-weight="600" fill="#f0f6fc">50<tspan dx="8" font-weight="400" fill="#3fb950">+12 in 7 days</tspan></text>
+<rect x="204" y="660" width="76.1" height="12" rx="2" fill="#c98500"/>
+<text x="288.1" y="670" font-size="12" font-weight="600" fill="#f0f6fc">51<tspan dx="8" font-weight="400" fill="#3fb950">+11 in 7 days</tspan></text>
 <text x="194" y="706" font-size="12" fill="#9198a1" text-anchor="end">Starter set</text>
-<rect x="204" y="696" width="103.4" height="12" rx="2" fill="#7d8590"/>
-<text x="315.4" y="706" font-size="12" font-weight="600" fill="#f0f6fc">68<tspan dx="8" font-weight="400" fill="#3fb950">+5 in 7 days</tspan></text>
+<rect x="204" y="696" width="103" height="12" rx="2" fill="#7d8590"/>
+<text x="315" y="706" font-size="12" font-weight="600" fill="#f0f6fc">69<tspan dx="8" font-weight="400" fill="#3fb950">+4 in 7 days</tspan></text>
 </svg>
