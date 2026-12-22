@@ -11,34 +11,15 @@ change only with a new major version, and modules stop releasing in
 lockstep ([RELEASING.md](RELEASING.md), "Versions from 1.0"). 1.0 is
 released when every item below is checked or dropped by the owner.
 
-**Used by real tables**
-
-- [ ] Two or three real sessions per service (LiveKit, P2P, Jitsi) with
-      real players, cameras and microphones, over ordinary home
-      connections: joining, speaking, muting, reconnecting after a drop,
-      a GM's block, the dock in every placement. Findings fixed or listed.
-- [ ] CPU and memory on a modest laptop with effects on (noise
-      cancellation, camera background) during a real session.
-- [ ] P2P renegotiates a link each time a hidden video is paused (after a
-      3 s grace): measured with a real table and tuned if needed.
-
-**Browsers**
-
-- [ ] A smoke pass in Firefox and Safari (join, hear, see, mute, the
-      dock, the settings window) and in Foundry's desktop app; what
-      degrades is said in the READMEs.
-  - Done in Firefox: joining, media and video both ways, mute, the dock
-    and the settings window over P2P (`tests/foundry/firefox.spec.ts`),
-    and sound over LiveKit Cloud in an installed Firefox
-    (`tests/foundry/firefox-installed.spec.ts`, opt-in).
-  - Left in Firefox: P2P with sound, and Firefox's own device prompt (the
-    tests grant devices by preference).
-  - Not started: Safari and Foundry's desktop app.
-
-**Process**
-
-- [ ] CI runs the unit and browser tiers on every push (once the GitHub
-      Actions quota allows), and releases don't depend on one machine.
+- [ ] **A month in public use after 0.17.0 with no serious bug**: nothing
+      that breaks a call, sends what a player turned off, or loses
+      settings. 0.17.0 adds to the module API, which gets that month to
+      settle too.
+- [ ] **One good session confirmed by a real table on each service**, over
+      ordinary home connections.
+  - [x] LiveKit: a campaign of six (issue #53).
+  - [ ] P2P.
+  - [ ] Jitsi.
 
 **Already done**: the API and the dock's theme API reviewed and their
 promises written down, the open-mic decision, minimum versions in each
@@ -46,25 +27,37 @@ module's requirements, stable manifest URLs, finding the whole family
 from inside Foundry, the foundryvtt.com listing of the core, and the
 release steps for independent versions.
 
-**Not blocking 1.0**: the Krisp module, the long functions and the flaky
+**Not blocking 1.0**: what is under "Worth measuring" and "Browsers other
+than Chromium" below, CI on every push, the Krisp module, the long functions and the flaky
 test below, Jitsi as a Service, cameras on tokens and an
 external call mode.
 
-## Waiting on someone else
+## Worth measuring
 
-- **The other modules on foundryvtt.com.** The core and LiveKit are
-  listed; the rest are submitted one at a time.
+Looked into when someone reports a problem, or when there is time:
+
+- CPU and memory on a modest laptop with effects on (noise cancellation,
+  camera background) during a real session.
+- P2P renegotiates a link each time a hidden video is paused (after a
+  3 s grace): what that costs a real table.
+- CI running the unit and browser tiers on every push, once the GitHub
+  Actions quota allows, so releases don't depend on one machine. The
+  tests with speed limits fail on a busy machine and need looser limits
+  or a run of their own first.
+
+## Not listed yet
+
+- **The dock's themes on foundryvtt.com.** Every other module is listed;
+  the seven themes aren't submitted yet. The starter set stays on GitHub.
 
 ## Open items
 
 ### The core
 
-- **The entry is nearly full**: 145.2 KB of a 145,500 byte budget
-  (`pnpm size:check`), raised from 124,500 for screen sharing, from
-  130,500 for `media.audio`, from 133,500 for voice consent (#28), whose
-  questions, notifications and writes already load lazily, and from
-  144,000 for the token relay's "a GM can sign" wake-up. The next core
-  feature needs lazy loading or a budget decision.
+- **The entry is full**: 148,430 of a 148,500 byte budget
+  (`pnpm size:check`), raised step by step from 124,500 since 0.12 and
+  last for the cached settings reads. The next core feature needs lazy
+  loading or a budget decision.
 - **Functions over 50 lines**, mostly factories from the first
   milestones: `createLocalMedia`, `createSession`, `createEffectRunner`,
   `createRemoteMedia`, `createMicrophone`, `createCamera`, and helpers in
@@ -106,6 +99,14 @@ external call mode.
 
 ### Browsers other than Chromium
 
+- **Safari and Foundry's desktop app aren't tried**; the READMEs say so
+  for Safari.
+- **Firefox** is tested for joining, media and video both ways, mute, the
+  dock and the settings window over P2P (`tests/foundry/firefox.spec.ts`),
+  and for sound over LiveKit Cloud in an installed Firefox
+  (`tests/foundry/firefox-installed.spec.ts`, opt-in). Not for P2P with
+  sound, nor with Firefox's own device prompt (the tests grant devices by
+  preference).
 - **No camera background in Firefox and Safari**: video effects need
   `MediaStreamTrackProcessor`.
 - **A 48 kHz capture context fed by a 44.1 kHz microphone** may fail in
@@ -161,8 +162,15 @@ external call mode.
 - **High quality is checked only for running and cost.**
 - **Where WebGL runs in software, High silently runs as Standard**; only
   the setting's hint says so.
-- **Closing Foundry's file browser without picking** leaves "Choose an
-  image…" waiting until the next pick.
+- **Closing Foundry's file browser without picking** leaves "From Foundry
+  or the web…" waiting until the next pick.
+- **The raw camera can go out for a moment as an effect is turned on**:
+  the first 20 ms sample in 1 of 40 runs of the fails-closed contract
+  test. Left as it is for now.
+- **A gallery folder on S3** and **adding an image from a detached
+  settings window** aren't tried in a browser.
+- **A player's own images can't be removed while the GM's rule is off**,
+  except the one in use.
 
 ### The dock
 
