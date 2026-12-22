@@ -1,9 +1,10 @@
 import type { GalleryFolder } from "./model.ts";
-import type { GalleryStore } from "./store.ts";
+import type { GalleryStore, OwnImagesRule } from "./store.ts";
 
 /** What the gallery's view needs of the page around it. */
 export interface GalleryContext {
   readonly store: GalleryStore;
+  readonly rule: OwnImagesRule;
   /** This module's text, by key under "gallery". */
   t(key: string, data?: Readonly<Record<string, string>>): string;
   /** An i18n key's text; any other text as it is. */

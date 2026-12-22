@@ -32,6 +32,7 @@ test.beforeAll(async ({ browser }) => {
 test.afterAll(async ({ browser }) => {
   const gm = await openGm(browser);
   await forget(gm, "gallery", []);
+  await forget(gm, "playersOwnImages", true);
   const player = await openPlayer(browser, "Player4");
   await forget(player, "image", "");
   await Promise.all([gm.close(), player.close()]);
@@ -164,4 +165,64 @@ test("a GM shows a folder of backgrounds to players who can't browse files", asy
 
   // Foundry refuses a player who tries to write the gallery.
   await expect(forget(player, "gallery", [])).rejects.toThrow();
+});
+
+test("a player adds an image from their computer, until the GM says no", async ({
+  browser,
+}) => {
+  // Arrange
+  const gm = track(await openGm(browser));
+  await forget(gm, "gallery", []);
+  await forget(gm, "playersOwnImages", true);
+  const player = track(await openPlayer(browser, "Player4"));
+  await forget(player, "image", "");
+  const settings = await videoTab(player.page);
+  await settings.getByRole("button", { name: "Replace", exact: true }).click();
+  const images = settings.getByRole("radiogroup", { name: "Background image" });
+  const own = images.getByRole("group", { name: "Your own" });
+  const add = settings.getByRole("button", { name: "Add from your computer" });
+  const picture = Buffer.from(
+    await player.page.evaluate(async () => {
+      const canvas = new OffscreenCanvas(320, 240);
+      canvas.getContext("2d")?.fillRect(0, 0, 320, 240);
+      const blob = await canvas.convertToBlob();
+      return [...new Uint8Array(await blob.arrayBuffer())];
+    }),
+  );
+  const file = (name: string) => ({
+    name,
+    mimeType: "image/png",
+    buffer: picture,
+  });
+
+  // Act
+  const chooser = player.page.waitForEvent("filechooser");
+  await add.click();
+  await (await chooser).setFiles([file("my attic.png"), file("cellar.png")]);
+
+  // Assert: both there, the last in use, and drawn from this browser.
+  await expect(own.getByRole("radio")).toHaveCount(2);
+  await expect(own.getByRole("radio", { name: "cellar" })).toBeChecked();
+  await expect(own.locator("img").first()).toHaveAttribute("src", /^blob:/);
+  await player.page.screenshot({ path: test.info().outputPath("own.png") });
+  await settings.getByRole("button", { name: "Remove this image" }).click();
+  await expect(own.getByRole("radio")).toHaveCount(1);
+  await own.getByRole("radio", { name: "my attic" }).click();
+
+  // The GM's rule: nothing more is added, what is in use stays.
+  await (
+    await videoTab(gm.page)
+  )
+    .getByRole("button", { name: "Background gallery" })
+    .click();
+  await gm.page.getByLabel("Players can use their own images").uncheck();
+  await expect(add).toBeHidden();
+  await gm.page.screenshot({ path: test.info().outputPath("rule.png") });
+  await expect(own).toHaveCount(0);
+  await expect(
+    images
+      .getByRole("group", { name: "In use" })
+      .getByRole("radio", { name: "my attic" }),
+  ).toBeChecked();
+  await expect(forget(player, "playersOwnImages", true)).rejects.toThrow();
 });

@@ -8,7 +8,7 @@ import {
 import type { BackgroundEffect, HostOptions } from "../src/host.ts";
 import { PRESET_IMAGES } from "../src/presets.ts";
 import { MODULE_ID, registerSettings } from "../src/settings.ts";
-import { fakeGallery, fakeSettings } from "./fakes.ts";
+import { fakeSettings, fakeSources } from "./fakes.ts";
 
 const context = (): EffectContext => ({
   signal: new AbortController().signal,
@@ -44,12 +44,12 @@ function setup(): {
   readonly errors: unknown[];
 } {
   const settings = fakeSettings();
-  const observed = registerSettings(settings, fakeGallery());
+  const observed = registerSettings(settings, fakeSources());
   const host = fakeHost();
   const errors: unknown[] = [];
   const deps: DefinitionDeps = {
     assetUrl: (path) => `/modules/${MODULE_ID}/${path}`,
-    route: (path) => `/${path}`,
+    imageUrl: (path) => (path.includes("javascript:") ? null : `/${path}`),
     settings: observed,
     loadHost: () =>
       Promise.resolve({

@@ -397,8 +397,56 @@ function choice(
   return { element, dispose: off };
 }
 
-/** One control of a contribution, in the dock's style. */
+/** Where the keyboard goes when `element` is hidden: the control before. */
+function neighbour(element: HTMLElement): HTMLElement | null {
+  const around = [
+    ...(element.parentElement?.querySelectorAll<HTMLElement>(
+      "button, input, select",
+    ) ?? []),
+  ].filter(
+    (n) =>
+      !element.contains(n) &&
+      n.tabIndex >= 0 &&
+      !n.matches(":disabled") &&
+      !n.closest("[hidden]"),
+  );
+  const before = around.filter(
+    (n) =>
+      element.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_PRECEDING,
+  );
+  return before.at(-1) ?? around[0] ?? null;
+}
+
+/** One control of a contribution, in the dock's style, while available. */
 export function renderControl(
+  ctx: DockContext,
+  doc: Document,
+  control: Control,
+  alerts: HTMLElement | null,
+): Rendered {
+  const drawn = drawControl(ctx, doc, control, alerts);
+  if (!control.available) return drawn;
+  const { element } = drawn;
+  const off = follow(
+    control.available,
+    (available) => {
+      const focused = element.contains(doc.activeElement);
+      const next = available || !focused ? null : neighbour(element);
+      element.hidden = !available;
+      next?.focus();
+    },
+    ctx.onError,
+  );
+  return {
+    element,
+    dispose() {
+      off();
+      drawn.dispose();
+    },
+  };
+}
+
+function drawControl(
   ctx: DockContext,
   doc: Document,
   control: Control,

@@ -8,18 +8,17 @@ import type {
   RangeControl,
 } from "@modular-av/api";
 import { ImageLoadError } from "./errors.ts";
-import {
-  type CameraBackgroundSettings,
-  imageUrl,
-  MODULE_ID,
-} from "./settings.ts";
+import { isOwnPath } from "./own/own-images.ts";
+import { type CameraBackgroundSettings, MODULE_ID } from "./settings.ts";
 
 export interface ControlsDeps {
   readonly settings: CameraBackgroundSettings;
-  /** Foundry's route for a path on its server. */
-  readonly route: (path: string) => string;
+  /** Where to load an image from by its path, or null if it isn't one. */
+  readonly imageUrl: (path: string) => string | null;
   /** Asks the player for an image: a path or an address, or null. */
   readonly pickImage: (current: string) => Promise<string | null>;
+  /** Asks the player for images on their computer. */
+  readonly askFiles: () => Promise<readonly File[]>;
   /** Whether this user curates what players pick from. */
   readonly isGM: () => boolean;
   /** Opens the GM's gallery of backgrounds. */
@@ -57,6 +56,50 @@ function strengthControl(
   };
 }
 
+/** Adding images of the player's own, and taking one off again. */
+function ownButtons(deps: ControlsDeps): readonly ControlContribution[] {
+  const { settings } = deps;
+  const add: ButtonControl & ControlContribution = {
+    ...attachedTo("background-replace"),
+    type: "button",
+    id: `${MODULE_ID}.add`,
+    label: `${MODULE_ID}.controls.add`,
+    icon: "fa-solid fa-upload",
+    available: settings.ownAllowed,
+    run: async () => settings.addOwn(await deps.askFiles()),
+  };
+  const remove: ButtonControl & ControlContribution = {
+    ...attachedTo("background-replace"),
+    type: "button",
+    id: `${MODULE_ID}.remove`,
+    label: `${MODULE_ID}.controls.remove`,
+    icon: "fa-solid fa-trash",
+    available: settings.isOwn,
+    run: () => settings.removeOwn(),
+  };
+  const pick: ButtonControl & ControlContribution = {
+    ...attachedTo("background-replace"),
+    type: "button",
+    id: `${MODULE_ID}.pick`,
+    label: `${MODULE_ID}.controls.pick`,
+    icon: "fa-solid fa-folder-open",
+    available: settings.ownAllowed,
+    async run() {
+      if (!settings.ownAllowed.get()) return;
+      const current = settings.image.get();
+      // An own image's path means nothing to Foundry's file browser.
+      const from = isOwnPath(current) ? "" : current;
+      const path = (await deps.pickImage(from))?.trim();
+      if (!path) return;
+      if (!deps.imageUrl(path))
+        throw new ImageLoadError(`Not an image address: ${path}`);
+      await settings.set("customImage", path);
+      await settings.set("image", path);
+    },
+  };
+  return [add, pick, remove];
+}
+
 function imageControls(deps: ControlsDeps): readonly ControlContribution[] {
   const { settings } = deps;
   const choice: ChoiceControl & ControlContribution = {
@@ -68,7 +111,7 @@ function imageControls(deps: ControlsDeps): readonly ControlContribution[] {
     // image change the list.
     get options(): readonly ChoiceOption[] {
       return settings.images.get().map((i) => {
-        const url = imageUrl(i.path, deps.route);
+        const url = deps.imageUrl(i.path);
         return {
           value: i.path,
           label: i.label,
@@ -77,25 +120,17 @@ function imageControls(deps: ControlsDeps): readonly ControlContribution[] {
         };
       });
     },
-    state: settings.image,
+    state: {
+      get: () => settings.image.get(),
+      subscribe(listener) {
+        // Drawn: now the player's own images are needed.
+        void settings.loadOwn();
+        return settings.image.subscribe(listener);
+      },
+    },
     set: (value) => settings.set("image", value),
   };
-  const pick: ButtonControl & ControlContribution = {
-    ...attachedTo("background-replace"),
-    type: "button",
-    id: `${MODULE_ID}.pick`,
-    label: `${MODULE_ID}.controls.pick`,
-    icon: "fa-solid fa-folder-open",
-    async run() {
-      const path = (await deps.pickImage(settings.image.get()))?.trim();
-      if (!path) return;
-      if (!imageUrl(path, deps.route))
-        throw new ImageLoadError(`Not an image address: ${path}`);
-      await settings.set("customImage", path);
-      await settings.set("image", path);
-    },
-  };
-  return [choice, pick];
+  return [choice, ...ownButtons(deps)];
 }
 
 const galleryButton = (deps: ControlsDeps): ButtonControl => ({

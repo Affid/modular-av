@@ -87,6 +87,8 @@ function checkOptions(options: unknown): void {
 function checkControl(control: Fields, nested: boolean): void {
   checkItem(control);
   check(oneOf(CONTROL_TYPES, control.type), "unknown control type");
+  if (control.available !== undefined)
+    check(isObservable(control.available), "available must be observable");
   if (control.type === "button") {
     check(isFunction(control.run), "a button needs run()");
     return;

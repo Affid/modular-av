@@ -67,6 +67,12 @@
   padding: 0.4rem 0.75rem;
 }
 
+.mav-gallery-rule {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 .mav-gallery-alert:empty {
   display: none;
 }

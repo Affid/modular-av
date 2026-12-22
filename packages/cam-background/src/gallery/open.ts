@@ -2,13 +2,16 @@ import { MODULE_ID } from "../constants.ts";
 import { reportError } from "../register.ts";
 import { imageUrl } from "../settings.ts";
 import { listImages, pickFolder } from "./folders.ts";
-import type { GalleryStore } from "./store.ts";
+import type { GalleryStore, OwnImagesRule } from "./store.ts";
 import { renderGallery } from "./view.ts";
 import { createGalleryWindow } from "./window.ts";
 
 let window: ReturnType<typeof createGalleryWindow> | null = null;
 
-function create(store: GalleryStore): ReturnType<typeof createGalleryWindow> {
+function create(
+  store: GalleryStore,
+  rule: OwnImagesRule,
+): ReturnType<typeof createGalleryWindow> {
   const { utils, applications } = foundry;
   const picker = applications.apps.FilePicker.implementation;
   const route = (path: string): string => utils.getRoute(path);
@@ -19,6 +22,7 @@ function create(store: GalleryStore): ReturnType<typeof createGalleryWindow> {
       renderGallery(
         {
           store,
+          rule,
           t: (key, data) =>
             game.i18n.format(`${MODULE_ID}.gallery.${key}`, data),
           text: (label) => game.i18n.localize(label),
@@ -34,7 +38,10 @@ function create(store: GalleryStore): ReturnType<typeof createGalleryWindow> {
 }
 
 /** The one gallery window, however often it is asked for. */
-export async function openGallery(store: GalleryStore): Promise<void> {
-  window ??= create(store);
+export async function openGallery(
+  store: GalleryStore,
+  rule: OwnImagesRule,
+): Promise<void> {
+  window ??= create(store, rule);
   await window.render({ force: true });
 }

@@ -22,7 +22,9 @@
     "controls": {
       "strength": "Strength",
       "image": "Background image",
-      "pick": "Choose an image…",
+      "add": "Add from your computer…",
+      "pick": "From Foundry or the web…",
+      "remove": "Remove this image",
       "address": "Image address",
       "addressHint": "The address of an image on the web (https://…). Your browser loads it from that server directly, which sees your address; the server must allow other sites to use its images.",
       "use": "Use this image"
@@ -38,6 +40,7 @@
       "title": "Background gallery",
       "menuHint": "Choose which backgrounds your players can use for their cameras.",
       "intro": "Players see the images you show here. Changes apply at once. New folders, and new images in them, start hidden.",
+      "ownAllowed": "Players can use their own images (from their computer, Foundry's files or the web)",
       "add": "Add a folder…",
       "count": "{shown} of {total} shown",
       "shown": "Shown",

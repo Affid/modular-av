@@ -1,6 +1,7 @@
 import type { ModularAV } from "@modular-av/api";
 import { backgroundContributions } from "./controls.ts";
 import { createBackgroundDefinitions } from "./definition.ts";
+import { askFiles } from "./own/ask-files.ts";
 import type { FoundryUi } from "./picker.ts";
 import { type CameraBackgroundSettings, MODULE_ID } from "./settings.ts";
 
@@ -13,10 +14,12 @@ export const reportError = (error: unknown): void => {
 
 export interface RegisterDeps {
   readonly settings: CameraBackgroundSettings;
-  /** Foundry's route for a path on its server. */
-  readonly route: (path: string) => string;
+  /** Where to load an image from by its path, or null if it isn't one. */
+  readonly imageUrl: (path: string) => string | null;
   /** Foundry's file browser and dialogs, for "Choose an image…". */
   readonly ui: () => FoundryUi;
+  /** The page's document and those of its detached windows. */
+  readonly documents: () => readonly Document[];
   readonly isGM: () => boolean;
   readonly openGallery: () => Promise<void>;
   readonly onError?: (error: unknown) => void;
@@ -35,7 +38,7 @@ export function registerBackground(
 ): void {
   const definitions = createBackgroundDefinitions({
     assetUrl: (path) => api.assetUrl(MODULE_ID, path),
-    route: deps.route,
+    imageUrl: deps.imageUrl,
     settings: deps.settings,
     loadHost: () => import("./host.ts"),
     loadEffect: () => import("./effect.ts"),
@@ -44,11 +47,12 @@ export function registerBackground(
   for (const definition of definitions) api.effects.register(definition);
   const contributions = backgroundContributions({
     settings: deps.settings,
-    route: deps.route,
+    imageUrl: deps.imageUrl,
     pickImage: async (current) => {
       const { pickImage } = await import("./picker.ts");
       return pickImage(current, deps.ui());
     },
+    askFiles: () => askFiles(deps.documents()),
     isGM: deps.isGM,
     openGallery: deps.openGallery,
   });

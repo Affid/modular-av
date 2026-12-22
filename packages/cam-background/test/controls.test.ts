@@ -10,16 +10,25 @@ import { describe, expect, it } from "vitest";
 import { backgroundContributions } from "../src/controls.ts";
 import { PRESET_IMAGES } from "../src/presets.ts";
 import { MODULE_ID, registerSettings } from "../src/settings.ts";
-import { fakeGallery, fakeSettings } from "./fakes.ts";
+import { fakeRule, fakeSettings, fakeSources } from "./fakes.ts";
 
-function setup(picked: string | null = "worlds/w/tavern.png", isGM = false) {
+function setup(
+  picked: string | null = "worlds/w/tavern.png",
+  isGM = false,
+  sources = fakeSources(),
+) {
   const opened: string[] = [];
+  const asked: string[] = [];
   const settings = fakeSettings();
-  const observed = registerSettings(settings, fakeGallery());
+  const observed = registerSettings(settings, sources);
   const contributions = backgroundContributions({
     settings: observed,
-    route: (path) => `/${path}`,
-    pickImage: () => Promise.resolve(picked),
+    imageUrl: (path) => (path.includes("javascript:") ? null : `/${path}`),
+    pickImage: (current) => {
+      asked.push(current);
+      return Promise.resolve(picked);
+    },
+    askFiles: () => Promise.resolve([new File(["x"], "attic.png")]),
     isGM: () => isGM,
     openGallery: () => {
       opened.push("gallery");
@@ -31,7 +40,7 @@ function setup(picked: string | null = "worlds/w/tavern.png", isGM = false) {
     if (!found) throw new Error(`no ${id}`);
     return found;
   };
-  return { contributions, settings, find, opened };
+  return { contributions, settings, find, opened, asked };
 }
 
 describe("the camera background's controls", () => {
@@ -50,7 +59,9 @@ describe("the camera background's controls", () => {
     ).toEqual([
       [`${MODULE_ID}.strength`, "background-blur"],
       [`${MODULE_ID}.image`, "background-replace"],
+      [`${MODULE_ID}.add`, "background-replace"],
       [`${MODULE_ID}.pick`, "background-replace"],
+      [`${MODULE_ID}.remove`, "background-replace"],
       [`${MODULE_ID}.section`, "video"],
     ]);
   });
@@ -91,6 +102,52 @@ describe("the camera background's controls", () => {
       image: "/worlds/w/tavern.png",
       group: `${MODULE_ID}.groups.own`,
     });
+  });
+
+  it("add an image from the computer, use it, and take it off again", async () => {
+    // Arrange
+    const { find, settings, asked } = setup(null);
+    const images = find(`${MODULE_ID}.image`) as ControlContribution &
+      ChoiceControl;
+    const button = (id: string) =>
+      find(`${MODULE_ID}.${id}`) as ControlContribution & ButtonControl;
+    const remove = button("remove");
+    expect(remove.available?.get()).toBe(false);
+
+    // Act
+    await button("add").run();
+
+    // Assert: in use, and Foundry's file browser never sees its path.
+    expect(images.state.get()).toBe("own:id1");
+    expect(images.options.at(-1)).toMatchObject({
+      value: "own:id1",
+      label: "attic.png",
+      group: `${MODULE_ID}.groups.own`,
+    });
+    expect(remove.available?.get()).toBe(true);
+    await button("pick").run();
+    expect(asked).toEqual([""]);
+
+    await remove.run();
+    expect(settings.get(MODULE_ID, "image")).toBe("");
+    expect(images.options).toHaveLength(PRESET_IMAGES.length);
+    expect(remove.available?.get()).toBe(false);
+  });
+
+  it("hide what adds images while the GM allows none", async () => {
+    const rule = fakeRule(false);
+    const { find } = setup(null, false, fakeSources({ ownAllowed: rule }));
+    const add = find(`${MODULE_ID}.add`) as ControlContribution & ButtonControl;
+    const pick = find(`${MODULE_ID}.pick`) as ControlContribution &
+      ButtonControl;
+    expect([add.available?.get(), pick.available?.get()]).toEqual([
+      false,
+      false,
+    ]);
+
+    await rule.set(true);
+
+    expect([add.available?.get(), pick.available?.get()]).toEqual([true, true]);
   });
 
   it("keep the image when the player picks none", async () => {

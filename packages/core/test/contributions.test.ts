@@ -110,6 +110,11 @@ describe("contribution checks", () => {
     ["an unknown place", { ...blur, place: "header" }, /place/],
     ["an unknown control", { ...blur, type: "dial" }, /type/],
     [
+      "an availability that isn't observable",
+      { ...blur, available: true },
+      /available/,
+    ],
+    [
       "a state that isn't observable",
       { ...blur, state: { on: true } },
       /state/,

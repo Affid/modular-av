@@ -1,6 +1,13 @@
 import type { ModuleSetting } from "@modular-av/api";
-import { type GalleryStore, registerGallery } from "../src/gallery/store.ts";
-import type { SettingsApi } from "../src/settings.ts";
+import {
+  type GalleryStore,
+  type OwnImagesRule,
+  registerGallery,
+  registerOwnImagesRule,
+} from "../src/gallery/store.ts";
+import type { Library, StoredImage } from "../src/own/library.ts";
+import { createOwnImages, type OwnImages } from "../src/own/own-images.ts";
+import type { ImageSources, SettingsApi } from "../src/settings.ts";
 import { MODULE_ID } from "../src/settings.ts";
 
 type Config = ModuleSetting;
@@ -55,3 +62,77 @@ export function fakeGallery(stored?: unknown): GalleryStore {
     },
   });
 }
+
+/** The GM's rule on a world setting. */
+export function fakeRule(allowed = true): OwnImagesRule {
+  let value: unknown = allowed;
+  let onChange: () => void = () => undefined;
+  return registerOwnImagesRule({
+    register(_module, _key, data) {
+      onChange = (data as { onChange: () => void }).onChange;
+    },
+    get: () => value,
+    set(_module, _key, next) {
+      value = next;
+      onChange();
+      return Promise.resolve(next);
+    },
+  });
+}
+
+/** The browser's storage in memory; "broken" files aren't images. */
+export function fakeLibrary(stored: readonly StoredImage[] = []): Library & {
+  readonly ids: () => readonly string[];
+} {
+  let images = stored;
+  return {
+    ids: () => images.map((image) => image.id),
+    list: () => Promise.resolve(images),
+    add(image) {
+      images = [...images, image];
+      return Promise.resolve();
+    },
+    remove(id) {
+      images = images.filter((image) => image.id !== id);
+      return Promise.resolve();
+    },
+  };
+}
+
+export function fakeOwn(
+  library: Library = fakeLibrary(),
+  onError: (error: unknown) => void = () => undefined,
+): OwnImages & { readonly revoked: readonly string[] } {
+  const revoked: string[] = [];
+  let ids = 0;
+  let urls = 0;
+  const own = createOwnImages({
+    loadLibrary: () =>
+      Promise.resolve({
+        openLibrary: () => library,
+        prepareImage: (file: File) =>
+          file.name.startsWith("broken")
+            ? Promise.reject(new Error(`${file.name} isn't an image`))
+            : Promise.resolve({ name: file.name, blob: file }),
+      }),
+    owner: () => "world.user",
+    newId: () => `id${String((ids += 1))}`,
+    onError,
+    urls: {
+      createObjectURL: () => `blob:${String((urls += 1))}`,
+      revokeObjectURL: (url) => {
+        revoked.push(url);
+      },
+    },
+  });
+  return { ...own, revoked };
+}
+
+export const fakeSources = (
+  over: Partial<ImageSources> = {},
+): ImageSources => ({
+  gallery: fakeGallery(),
+  own: fakeOwn(),
+  ownAllowed: fakeRule(),
+  ...over,
+});
