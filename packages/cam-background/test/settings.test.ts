@@ -1,26 +1,28 @@
 import { describe, expect, it } from "vitest";
-import {
-  PRESET_IMAGES,
-  imageUrl,
-  MODULE_ID,
-  registerSettings,
-} from "../src/settings.ts";
-import { fakeSettings } from "./fakes.ts";
+import { addFolder, showGroup, showImage } from "../src/gallery/edit.ts";
+import { PRESET_IMAGES } from "../src/presets.ts";
+import { imageUrl, MODULE_ID, registerSettings } from "../src/settings.ts";
+import { fakeGallery, fakeSettings } from "./fakes.ts";
 
 describe("the camera background's settings", () => {
   it("keep the quality with the device, and the strength and images with the player", () => {
     const settings = fakeSettings();
 
-    registerSettings(settings);
+    registerSettings(settings, fakeGallery());
 
     expect(settings.configs()).toMatchObject({
-      quality: { storage: "device", type: String, default: "standard" },
-      blurStrength: { storage: "player", type: Number, default: 0.5 },
-      image: {
-        storage: "player",
+      quality: {
+        storage: "device",
         type: String,
-        default: PRESET_IMAGES[0]?.path,
+        default: "standard",
+        name: `${MODULE_ID}.settings.quality.name`,
+        choices: {
+          standard: `${MODULE_ID}.settings.quality.choices.standard`,
+          high: `${MODULE_ID}.settings.quality.choices.high`,
+        },
       },
+      blurStrength: { storage: "player", type: Number, default: 0.5 },
+      image: { storage: "player", type: String, default: "" },
       customImage: { storage: "player", type: String, default: "" },
       legacyImported: { storage: "device", type: Boolean, default: false },
     });
@@ -28,7 +30,7 @@ describe("the camera background's settings", () => {
 
   it("read back what was saved, and fall back on anything else", () => {
     const settings = fakeSettings();
-    const read = registerSettings(settings);
+    const read = registerSettings(settings, fakeGallery());
 
     settings.store("quality", "high");
     settings.store("blurStrength", 0.8);
@@ -43,7 +45,7 @@ describe("the camera background's settings", () => {
 
   it("tell listeners when a setting changes", async () => {
     const settings = fakeSettings();
-    const read = registerSettings(settings);
+    const read = registerSettings(settings, fakeGallery());
     const seen: number[] = [];
     const off = read.strength.subscribe((v) => seen.push(v));
 
@@ -56,7 +58,7 @@ describe("the camera background's settings", () => {
 
   it("offer our images and Foundry's own, then the player's", () => {
     const settings = fakeSettings();
-    const read = registerSettings(settings);
+    const read = registerSettings(settings, fakeGallery());
     expect(read.images.get().map((i) => i.path)).toEqual(
       PRESET_IMAGES.map((i) => i.path),
     );
@@ -66,7 +68,87 @@ describe("the camera background's settings", () => {
     expect(read.images.get().at(-1)).toEqual({
       path: "worlds/table/tavern.webp",
       label: `${MODULE_ID}.images.custom`,
+      group: `${MODULE_ID}.groups.own`,
     });
+  });
+
+  it("leave out what the GM hides, but keep the image in use, first", async () => {
+    // Arrange: the player uses the night sky.
+    const [study, night, forest] = PRESET_IMAGES.map((i) => i.path);
+    const gallery = fakeGallery();
+    const read = registerSettings(fakeSettings(), gallery);
+    await read.set("image", night);
+    let told = 0;
+    read.image.subscribe(() => (told += 1));
+
+    // Act
+    await gallery.edit((g) =>
+      showGroup(showImage(g, "built-in", night ?? "", false), "foundry", false),
+    );
+
+    // Assert
+    expect(told).toBe(1);
+    expect(read.image.get()).toBe(night);
+    expect(read.images.get()).toEqual([
+      {
+        path: night,
+        label: `${MODULE_ID}.images.night`,
+        group: `${MODULE_ID}.groups.inUse`,
+      },
+      expect.objectContaining({ path: study }),
+      expect.objectContaining({ path: forest }),
+    ]);
+
+    // Another picked: the hidden one is gone.
+    await read.set("image", forest);
+    expect(read.images.get().map((i) => i.path)).toEqual([study, forest]);
+  });
+
+  it("start from the default while the GM shows it, whatever comes before", async () => {
+    const gallery = fakeGallery();
+    const read = registerSettings(fakeSettings(), gallery);
+
+    await gallery.edit((g) =>
+      showGroup(
+        addFolder(g, {
+          id: "g",
+          folder: { source: "data", path: "a" },
+          files: ["a/b.png"],
+        }),
+        "g",
+        true,
+      ),
+    );
+
+    expect(read.images.get()[0]?.path).toBe("a/b.png");
+    expect(read.image.get()).toBe(PRESET_IMAGES[0]?.path);
+  });
+
+  it("start from the first image shown if the default is hidden, and keep it once in use", async () => {
+    const [study, night] = PRESET_IMAGES.map((i) => i.path);
+    const gallery = fakeGallery();
+    const read = registerSettings(fakeSettings(), gallery);
+    await gallery.edit((g) => showImage(g, "built-in", study ?? "", false));
+    expect(read.image.get()).toBe(night);
+
+    await read.keepImage();
+    await gallery.edit((g) => showImage(g, "built-in", study ?? "", true));
+
+    expect(read.image.get()).toBe(night);
+  });
+
+  it("have an image to start with even when the GM shows none", async () => {
+    const gallery = fakeGallery();
+    const settings = fakeSettings();
+    const read = registerSettings(settings, gallery);
+
+    await gallery.edit((g) =>
+      g.reduce((all, { id }) => showGroup(all, id, false), g),
+    );
+    await read.keepImage();
+
+    expect(read.image.get()).toBe(PRESET_IMAGES[0]?.path);
+    expect(settings.get(MODULE_ID, "image")).toBe("");
   });
 });
 

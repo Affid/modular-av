@@ -4,7 +4,7 @@ import { createBackgroundDefinitions } from "./definition.ts";
 import type { FoundryUi } from "./picker.ts";
 import { type CameraBackgroundSettings, MODULE_ID } from "./settings.ts";
 
-const reportError = (error: unknown): void => {
+export const reportError = (error: unknown): void => {
   const text =
     error instanceof Error ? `${error.name}: ${error.message}` : String(error);
   // eslint-disable-next-line no-console -- the console is Foundry's log
@@ -17,6 +17,8 @@ export interface RegisterDeps {
   readonly route: (path: string) => string;
   /** Foundry's file browser and dialogs, for "Choose an image…". */
   readonly ui: () => FoundryUi;
+  readonly isGM: () => boolean;
+  readonly openGallery: () => Promise<void>;
   readonly onError?: (error: unknown) => void;
 }
 
@@ -47,6 +49,8 @@ export function registerBackground(
       const { pickImage } = await import("./picker.ts");
       return pickImage(current, deps.ui());
     },
+    isGM: deps.isGM,
+    openGallery: deps.openGallery,
   });
   for (const contribution of contributions)
     api.contributions.register(contribution);

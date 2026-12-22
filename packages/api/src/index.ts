@@ -117,6 +117,7 @@ export type {
   ModuleSetting,
   ModuleSettings,
   SettingStorage,
+  SettingTexts,
   SettingType,
 } from "./settings.ts";
 export type { Store, SubscribeOptions } from "./store.ts";

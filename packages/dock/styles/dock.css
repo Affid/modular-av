@@ -1152,6 +1152,23 @@
   cursor: progress;
 }
 
+.mav-control-picture-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* A GM's gallery may be long; the ring of the picked one needs room. */
+  max-height: min(360px, 50vh);
+  margin-top: 4px;
+  padding: 2px;
+  overflow-y: auto;
+}
+
+.mav-control-picture-heading {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--mav-text-muted);
+}
+
 .mav-control-pictures {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));

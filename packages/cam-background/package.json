@@ -11,14 +11,15 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p test/browser"
   },
   "dependencies": {
-    "@mediapipe/tasks-vision": "1.1.1"
+    "@mediapipe/tasks-vision": "1.1.1",
+    "@modular-av/kit": "workspace:*"
   },
   "devDependencies": {
     "@modular-av/api": "workspace:*",
     "@modular-av/testing": "workspace:*"
   },
   "modularAV": {
-    "entryBudgetBytes": 11000,
+    "entryBudgetBytes": 16000,
     "workerBudgetBytes": 240000,
     "workers": {
       "worker.js": "src/worker/main.ts"

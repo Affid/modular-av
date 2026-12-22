@@ -1,0 +1,263 @@
+/*
+ * The GM's gallery of camera backgrounds. Loaded when it first opens.
+ * Light by default, dark under Foundry's dark theme, as the audio mixer.
+ */
+.mav-gallery {
+  --mav-gallery-ink: #22201f;
+  --mav-gallery-soft: #5b5650;
+  --mav-gallery-line: #b9b1a6;
+  --mav-gallery-raise: #f7f4ef;
+  --mav-gallery-well: #e9e4dc;
+  --mav-gallery-on: #2f7d4f;
+  --mav-gallery-off: #77716a;
+  --mav-gallery-warn: #a3471b;
+  --mav-gallery-focus: #1f6fd1;
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.25rem;
+  color: var(--mav-gallery-ink);
+}
+
+.theme-dark .mav-gallery {
+  --mav-gallery-ink: #ece8f2;
+  --mav-gallery-soft: #b3adbd;
+  --mav-gallery-line: #4a4553;
+  --mav-gallery-raise: #211e28;
+  --mav-gallery-well: #17151b;
+  --mav-gallery-on: #2f8a55;
+  --mav-gallery-off: #6b6675;
+  --mav-gallery-warn: #ff9a6b;
+  --mav-gallery-focus: #a8c8ff;
+}
+
+.mav-gallery p {
+  margin: 0;
+}
+
+/* Foundry gives buttons a width, a height and a hover of its own. */
+.mav-gallery button {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+}
+
+.mav-gallery :is(button, input):focus-visible {
+  outline: 2px solid var(--mav-gallery-focus);
+  outline-offset: 1px;
+}
+
+.mav-gallery-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.mav-gallery-top p {
+  flex: 1 1 16rem;
+  color: var(--mav-gallery-soft);
+}
+
+.mav-gallery .mav-gallery-add {
+  flex: none;
+  padding: 0.4rem 0.75rem;
+}
+
+.mav-gallery-alert:empty {
+  display: none;
+}
+
+.mav-gallery-alert {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--mav-gallery-warn);
+  border-radius: 5px;
+}
+
+.mav-gallery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mav-gallery-group {
+  border: 1px solid var(--mav-gallery-line);
+  border-radius: 6px;
+  background: var(--mav-gallery-raise);
+}
+
+.mav-gallery-head {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  padding: 0.4rem 0.75rem 0.4rem 0.4rem;
+}
+
+.mav-gallery-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mav-gallery .mav-gallery-name {
+  width: 100%;
+  height: 1.6rem;
+  padding: 0 0.25rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.6rem;
+}
+
+.mav-gallery input.mav-gallery-name:is(:hover, :focus) {
+  border-color: var(--mav-gallery-line);
+  background: var(--mav-gallery-well);
+}
+
+.mav-gallery-hint {
+  padding: 0 0.3rem;
+  overflow: hidden;
+  color: var(--mav-gallery-soft);
+  font-size: 0.85em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mav-gallery .mav-gallery-empty {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.mav-gallery .mav-gallery-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mav-gallery-soft);
+  box-shadow: none;
+}
+
+.mav-gallery .mav-gallery-icon:hover {
+  background: var(--mav-gallery-well);
+  color: var(--mav-gallery-ink);
+}
+
+.mav-gallery .mav-gallery-switch {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 6.5rem;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--mav-gallery-ink);
+  box-shadow: none;
+}
+
+.mav-gallery-track {
+  position: relative;
+  width: 2.5rem;
+  height: 1.4rem;
+  border-radius: 0.7rem;
+  background: var(--mav-gallery-off);
+}
+
+.mav-gallery-track::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+[aria-checked="true"] > .mav-gallery-track {
+  background: var(--mav-gallery-on);
+}
+
+[aria-checked="true"] > .mav-gallery-track::after {
+  left: 1.3rem;
+}
+
+.mav-gallery-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.6rem;
+  padding: 0.1rem 0.75rem 0.75rem;
+}
+
+.mav-gallery .mav-gallery-image {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--mav-gallery-line);
+  border-radius: 5px;
+  background: var(--mav-gallery-well);
+  color: var(--mav-gallery-ink);
+}
+
+.mav-gallery-image > :is(img, .mav-gallery-blank) {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  object-fit: cover;
+}
+
+.mav-gallery-image[aria-pressed="false"] > img,
+.mav-gallery-group[data-shown="false"] img {
+  opacity: 0.4;
+}
+
+.mav-gallery-image > i {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 4px;
+  background: #0b0a10;
+  color: #8fe0ac;
+  font-size: 0.85rem;
+}
+
+.mav-gallery-image[aria-pressed="false"] > i {
+  color: #d0cad9;
+}
+
+.mav-gallery-label {
+  padding: 0.2rem 0.5rem;
+  overflow: hidden;
+  font-size: 0.85em;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container (max-width: 480px) {
+  .mav-gallery-state {
+    display: none;
+  }
+
+  .mav-gallery .mav-gallery-switch {
+    min-width: 0;
+  }
+}

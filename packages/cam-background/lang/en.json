@@ -27,6 +27,36 @@
       "addressHint": "The address of an image on the web (https://…). Your browser loads it from that server directly, which sees your address; the server must allow other sites to use its images.",
       "use": "Use this image"
     },
+    "groups": {
+      "builtIn": "Built-in",
+      "foundry": "Foundry",
+      "own": "Your own",
+      "inUse": "In use, no longer in the gallery"
+    },
+    "gallery": {
+      "open": "Background gallery…",
+      "title": "Background gallery",
+      "menuHint": "Choose which backgrounds your players can use for their cameras.",
+      "intro": "Players see the images you show here. Changes apply at once. New folders, and new images in them, start hidden.",
+      "add": "Add a folder…",
+      "count": "{shown} of {total} shown",
+      "shown": "Shown",
+      "hidden": "Hidden",
+      "builtInFrom": "Comes with the module",
+      "foundryFrom": "Foundry's own art",
+      "name": "Group name",
+      "fold": "Images of {name}",
+      "showGroup": "Players see {name}",
+      "showImage": "Players see {name}",
+      "refresh": "Check {name} for new images",
+      "locate": "Choose another folder for {name}",
+      "remove": "Remove {name} from the gallery (the files stay)",
+      "empty": "No images in this folder yet.",
+      "alreadyThere": "This folder is already in the gallery.",
+      "cut": "Only the first {max} images of this folder are used.",
+      "noFolder": "The folder {path} can't be read. If it was moved, choose where it is now.",
+      "failed": "That didn't work. The browser's console has the details."
+    },
     "images": {
       "study": "Study",
       "night": "Night sky",

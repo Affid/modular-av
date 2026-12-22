@@ -22,7 +22,15 @@ export type SettingType =
   | ObjectConstructor
   | ArrayConstructor;
 
-export interface ModuleSetting {
+/** How a UI that draws the setting names it: i18n keys or plain text. */
+export interface SettingTexts {
+  readonly name?: string;
+  readonly hint?: string;
+  /** Its values and their names: UIs then offer these, not a text field. */
+  readonly choices?: Readonly<Record<string, string>>;
+}
+
+export interface ModuleSetting extends SettingTexts {
   readonly storage: SettingStorage;
   readonly type: SettingType;
   /** What it reads before anything is saved. */

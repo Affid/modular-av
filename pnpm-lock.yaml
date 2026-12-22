@@ -303,6 +303,9 @@ importers:
       '@mediapipe/tasks-vision':
         specifier: 1.1.1
         version: 1.1.1
+      '@modular-av/kit':
+        specifier: workspace:*
+        version: link:../kit
     devDependencies:
       '@modular-av/api':
         specifier: workspace:*

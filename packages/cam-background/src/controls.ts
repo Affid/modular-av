@@ -20,6 +20,10 @@ export interface ControlsDeps {
   readonly route: (path: string) => string;
   /** Asks the player for an image: a path or an address, or null. */
   readonly pickImage: (current: string) => Promise<string | null>;
+  /** Whether this user curates what players pick from. */
+  readonly isGM: () => boolean;
+  /** Opens the GM's gallery of backgrounds. */
+  readonly openGallery: () => Promise<void>;
 }
 
 function map<A, B>(source: Observable<A>, f: (a: A) => B): Observable<B> {
@@ -60,13 +64,17 @@ function imageControls(deps: ControlsDeps): readonly ControlContribution[] {
     type: "choice",
     id: `${MODULE_ID}.image`,
     label: `${MODULE_ID}.controls.image`,
-    // Read whenever a UI draws it: the player's own image joins the list.
+    // Read whenever the state tells: the GM's gallery and the player's own
+    // image change the list.
     get options(): readonly ChoiceOption[] {
       return settings.images.get().map((i) => {
         const url = imageUrl(i.path, deps.route);
-        return url
-          ? { value: i.path, label: i.label, image: url }
-          : { value: i.path, label: i.label };
+        return {
+          value: i.path,
+          label: i.label,
+          group: i.group,
+          ...(url ? { image: url } : {}),
+        };
       });
     },
     state: settings.image,
@@ -90,6 +98,14 @@ function imageControls(deps: ControlsDeps): readonly ControlContribution[] {
   return [choice, pick];
 }
 
+const galleryButton = (deps: ControlsDeps): ButtonControl => ({
+  type: "button",
+  id: `${MODULE_ID}.gallery`,
+  label: `${MODULE_ID}.gallery.open`,
+  icon: "fa-solid fa-images",
+  run: () => deps.openGallery(),
+});
+
 /**
  * The blur's strength and the replacement's images, each shown with its
  * effect's choice, and the quality on the settings window's Video tab:
@@ -108,6 +124,10 @@ export function backgroundContributions(
       icon: "fa-solid fa-user",
       tab: "video",
       settings: [`${MODULE_ID}.quality`],
+      // Read when a UI draws it: who the user is isn't known at the start.
+      get controls() {
+        return deps.isGM() ? [galleryButton(deps)] : [];
+      },
     },
   ];
 }
