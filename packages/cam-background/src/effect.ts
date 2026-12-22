@@ -73,6 +73,8 @@ function followSettings(
     async start(input) {
       const output = await host.start(input);
       off = follow();
+      // Only now is the image known to load.
+      if (mode === "replace") deps.settings.keepImage().catch(deps.onError);
       return output;
     },
     replaceInput: (input) => host.replaceInput(input),

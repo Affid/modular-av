@@ -53,10 +53,16 @@ export interface ChoiceOption {
    * may show the options as pictures to pick, named by their labels.
    */
   readonly image?: string;
+  /**
+   * The heading it goes under, with the others that name the same one;
+   * keep them together in `options`. UIs may show no headings.
+   */
+  readonly group?: Label;
 }
 
 export interface ChoiceControl extends ItemBase {
   readonly type: "choice";
+  /** Read when drawn and again whenever `state` tells: they may change. */
   readonly options: readonly ChoiceOption[];
   readonly state: Observable<string>;
   set(value: string): Promise<void>;

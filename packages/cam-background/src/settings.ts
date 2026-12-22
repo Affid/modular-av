@@ -4,8 +4,16 @@ import type {
   SettingStorage,
   SettingType,
 } from "@modular-av/api";
+import { MODULE_ID } from "./constants.ts";
+import {
+  type Gallery,
+  type GroupedChoice,
+  groupChoices,
+  imageLabel,
+} from "./gallery/model.ts";
+import { PRESET_IMAGES } from "./presets.ts";
 
-export const MODULE_ID = "modular-av-cam-background";
+export { MODULE_ID } from "./constants.ts";
 
 /** The core's settings, as far as this module uses them. */
 export type SettingsApi = Pick<ModuleSettings, "register" | "get" | "set">;
@@ -24,33 +32,10 @@ export const SETTINGS = {
   imported: "legacyImported",
 } as const;
 
-export interface ImageChoice {
-  /** A path on Foundry's server, or a full http(s) address. */
-  readonly path: string;
-  readonly label: string;
-}
-
-/**
- * Backgrounds to pick from: this module's own (drawn for it) and the art
- * of Foundry's setup screen, which every Foundry server has (used where it
- * is, never copied).
- */
-export const PRESET_IMAGES: readonly ImageChoice[] = [
-  ...["study", "night", "forest"].map((name) => ({
-    path: `modules/${MODULE_ID}/backgrounds/${name}.svg`,
-    label: `${MODULE_ID}.images.${name}`,
-  })),
-  {
-    path: "ui/backgrounds/setup.webp",
-    label: `${MODULE_ID}.images.foundryFantasy`,
-  },
-  {
-    path: "ui/backgrounds/setup-scifi.webp",
-    label: `${MODULE_ID}.images.foundryScifi`,
-  },
-];
-
 const DEFAULT_IMAGE = PRESET_IMAGES[0]?.path ?? "";
+
+/** Tells listeners about the GM's gallery, among the settings' keys. */
+const GALLERY = "gallery";
 
 /**
  * What this computer can run stays with the device (the quality); what the
@@ -59,8 +44,12 @@ const DEFAULT_IMAGE = PRESET_IMAGES[0]?.path ?? "";
  */
 export function registerSettings(
   settings: SettingsApi,
+  gallery: Observable<Gallery>,
 ): CameraBackgroundSettings {
-  const observed = settingsOf(settings);
+  const observed = settingsOf(settings, gallery);
+  gallery.subscribe(() => {
+    observed.changed(GALLERY);
+  });
   const keep = (
     key: string,
     storage: SettingStorage,
@@ -78,7 +67,7 @@ export function registerSettings(
   };
   keep(SETTINGS.quality, "device", String, "standard");
   keep(SETTINGS.strength, "player", Number, DEFAULT_STRENGTH);
-  keep(SETTINGS.image, "player", String, DEFAULT_IMAGE);
+  keep(SETTINGS.image, "player", String, "");
   keep(SETTINGS.customImage, "player", String, "");
   keep(SETTINGS.imported, "device", Boolean, false);
   return observed;
@@ -88,10 +77,22 @@ export interface CameraBackgroundSettings {
   readonly quality: Observable<Quality>;
   /** 0.1 to 1. */
   readonly strength: Observable<number>;
-  /** The chosen image's path or address. */
+  /**
+   * The chosen image's path or address; before the player chose one, the
+   * default, or the first the GM shows if that is hidden. Also told when what there is to pick changes.
+   */
   readonly image: Observable<string>;
-  /** The presets, then the player's own image if they picked one. */
-  readonly images: Observable<readonly ImageChoice[]>;
+  /**
+   * What to pick from: the GM's gallery, then the player's own image if
+   * they picked one. The chosen image comes first when the GM has hidden
+   * it since: it stays until the player picks another.
+   */
+  readonly images: Observable<readonly GroupedChoice[]>;
+  /**
+   * Saves the image in use as the player's, so no gallery change moves it;
+   * not one the GM hides, used only because nothing is shown.
+   */
+  keepImage(): Promise<void>;
   set(key: keyof typeof SETTINGS, value: unknown): Promise<void>;
 }
 
@@ -141,13 +142,57 @@ function keyedListeners(): {
   };
 }
 
+/** The player's own image last, unless the gallery has it. */
+const withOwn = (
+  choices: readonly GroupedChoice[],
+  own: string,
+): readonly GroupedChoice[] =>
+  !own || choices.some((c) => c.path === own)
+    ? choices
+    : [
+        ...choices,
+        {
+          path: own,
+          label: `${MODULE_ID}.images.custom`,
+          group: `${MODULE_ID}.groups.own`,
+        },
+      ];
+
+/** The image in use first, if it is no longer among the choices. */
+function withCurrent(
+  choices: readonly GroupedChoice[],
+  path: string,
+  gallery: Gallery,
+): readonly GroupedChoice[] {
+  if (choices.some((c) => c.path === path)) return choices;
+  const known = gallery.flatMap((g) => g.images).find((i) => i.path === path);
+  const label = known?.label ?? imageLabel(path);
+  return [{ path, label, group: `${MODULE_ID}.groups.inUse` }, ...choices];
+}
+
 /** The settings as observables; `changed` tells the key's listeners. */
-function settingsOf(settings: SettingsApi): CameraBackgroundSettings & {
+function settingsOf(
+  settings: SettingsApi,
+  gallery: Observable<Gallery>,
+): CameraBackgroundSettings & {
   changed(key: string): void;
 } {
   const get = (key: string): unknown => settings.get(MODULE_ID, key);
   const { observable, changed } = keyedListeners();
-  const custom = (): string => readText(get(SETTINGS.customImage), "");
+  const saved = (): string => readText(get(SETTINGS.image), "");
+  const offered = (): readonly GroupedChoice[] =>
+    withOwn(
+      groupChoices(gallery.get()),
+      readText(get(SETTINGS.customImage), ""),
+    );
+  const isOffered = (path: string): boolean =>
+    offered().some((choice) => choice.path === path);
+  const image = (): string =>
+    saved() ||
+    (isOffered(DEFAULT_IMAGE)
+      ? DEFAULT_IMAGE
+      : (offered()[0]?.path ?? DEFAULT_IMAGE));
+  const imageKeys = [SETTINGS.image, SETTINGS.customImage, GALLERY];
   return {
     quality: observable([SETTINGS.quality], () =>
       readQuality(get(SETTINGS.quality)),
@@ -155,17 +200,14 @@ function settingsOf(settings: SettingsApi): CameraBackgroundSettings & {
     strength: observable([SETTINGS.strength], () =>
       readStrength(get(SETTINGS.strength)),
     ),
-    image: observable([SETTINGS.image], () =>
-      readText(get(SETTINGS.image), DEFAULT_IMAGE),
+    image: observable(imageKeys, image),
+    images: observable(imageKeys, () =>
+      withCurrent(offered(), image(), gallery.get()),
     ),
-    images: observable([SETTINGS.customImage], () =>
-      custom()
-        ? [
-            ...PRESET_IMAGES,
-            { path: custom(), label: `${MODULE_ID}.images.custom` },
-          ]
-        : PRESET_IMAGES,
-    ),
+    async keepImage() {
+      if (!saved() && isOffered(image()))
+        await settings.set(MODULE_ID, SETTINGS.image, image());
+    },
     async set(key, value) {
       await settings.set(MODULE_ID, SETTINGS[key], value);
     },

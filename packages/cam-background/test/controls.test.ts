@@ -8,23 +8,30 @@ import type {
 } from "@modular-av/api";
 import { describe, expect, it } from "vitest";
 import { backgroundContributions } from "../src/controls.ts";
-import { MODULE_ID, PRESET_IMAGES, registerSettings } from "../src/settings.ts";
-import { fakeSettings } from "./fakes.ts";
+import { PRESET_IMAGES } from "../src/presets.ts";
+import { MODULE_ID, registerSettings } from "../src/settings.ts";
+import { fakeGallery, fakeSettings } from "./fakes.ts";
 
-function setup(picked: string | null = "worlds/w/tavern.png") {
+function setup(picked: string | null = "worlds/w/tavern.png", isGM = false) {
+  const opened: string[] = [];
   const settings = fakeSettings();
-  const observed = registerSettings(settings);
+  const observed = registerSettings(settings, fakeGallery());
   const contributions = backgroundContributions({
     settings: observed,
     route: (path) => `/${path}`,
     pickImage: () => Promise.resolve(picked),
+    isGM: () => isGM,
+    openGallery: () => {
+      opened.push("gallery");
+      return Promise.resolve();
+    },
   });
   const find = (id: string): Contribution => {
     const found = contributions.find((c) => c.id === id);
     if (!found) throw new Error(`no ${id}`);
     return found;
   };
-  return { contributions, settings, find };
+  return { contributions, settings, find, opened };
 }
 
 describe("the camera background's controls", () => {
@@ -82,6 +89,7 @@ describe("the camera background's controls", () => {
       value: "worlds/w/tavern.png",
       label: `${MODULE_ID}.images.custom`,
       image: "/worlds/w/tavern.png",
+      group: `${MODULE_ID}.groups.own`,
     });
   });
 
@@ -92,7 +100,7 @@ describe("the camera background's controls", () => {
 
     await pick.run();
 
-    expect(settings.get(MODULE_ID, "image")).toBe(PRESET_IMAGES[0]?.path);
+    expect(settings.get(MODULE_ID, "image")).toBe("");
   });
 
   it("refuse an address that isn't an image's", async () => {
@@ -109,6 +117,18 @@ describe("the camera background's controls", () => {
     const found = find(`${MODULE_ID}.section`) as SettingsSectionContribution;
 
     expect(found.settings).toEqual([`${MODULE_ID}.quality`]);
-    expect(found.controls).toBeUndefined();
+    expect(found.controls).toEqual([]);
+  });
+
+  it("open the gallery from the settings section, for a GM", async () => {
+    const { find, opened } = setup(null, true);
+    const section = find(`${MODULE_ID}.section`) as SettingsSectionContribution;
+    const [button] = section.controls ?? [];
+    if (button?.type !== "button") throw new Error("no button");
+
+    await button.run();
+
+    expect(button.id).toBe(`${MODULE_ID}.gallery`);
+    expect(opened).toEqual(["gallery"]);
   });
 });

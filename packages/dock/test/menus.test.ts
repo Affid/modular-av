@@ -334,6 +334,97 @@ describe("quick controls", () => {
     expect(radios.map((r) => r.tabIndex)).toEqual([-1, 0, -1]);
   });
 
+  it("puts a choice's pictures under their headings, and follows what there is to pick", async () => {
+    // Arrange: a gallery that grows while it is open.
+    const { ctx, api } = testDock({ state });
+    const picked = cell("a");
+    const image = (value: string, group: string) => ({
+      value,
+      label: value,
+      image: `/${value}.svg`,
+      group,
+    });
+    let options = [image("a", "Cairo"), image("b", "Ship")];
+    api.contributions.register({
+      kind: "control",
+      place: "quick",
+      type: "choice",
+      id: "x.image",
+      label: "Background image",
+      get options() {
+        return options;
+      },
+      state: picked,
+      set: () => Promise.resolve(),
+    });
+    const popover = openQuickControls(ctx, anchor());
+    const shown = () =>
+      [...popover.element.querySelectorAll('[role="group"]')]
+        .filter((g) => g.querySelector('[role="radio"]'))
+        .map((g) => [
+          g.getAttribute("aria-label"),
+          [...g.querySelectorAll<HTMLElement>('[role="radio"]')].map(
+            (r) => r.dataset.value,
+          ),
+        ]);
+    expect(shown()).toEqual([
+      ["Cairo", ["a"]],
+      ["Ship", ["b"]],
+    ]);
+    popover.element.querySelector<HTMLElement>('[data-value="a"]')?.focus();
+
+    // Act: one more image, the value as it was.
+    options = [image("a", "Cairo"), image("c", "Cairo"), image("b", "Ship")];
+    picked.set("a");
+    await settle();
+
+    // Assert
+    expect(shown()).toEqual([
+      ["Cairo", ["a", "c"]],
+      ["Ship", ["b"]],
+    ]);
+    const focused = () => (document.activeElement as HTMLElement).dataset.value;
+    expect(focused()).toBe("a");
+
+    // The focused one goes: the keyboard stays in the group.
+    options = [image("c", "Cairo"), image("b", "Ship")];
+    picked.set("b");
+    expect(focused()).toBe("b");
+  });
+
+  it("puts a list's options under their headings", () => {
+    const { ctx, api } = testDock({ state });
+    api.contributions.register({
+      kind: "control",
+      place: "quick",
+      type: "choice",
+      id: "x.list",
+      label: "Sound",
+      options: [
+        { value: "", label: "None" },
+        { value: "a", label: "Cave", group: "Places" },
+        { value: "b", label: "Hall", group: "Places" },
+      ],
+      state: cell("b"),
+      set: () => Promise.resolve(),
+    });
+
+    const popover = openQuickControls(ctx, anchor());
+    const select = popover.element.querySelector("select");
+
+    expect(select?.value).toBe("b");
+    expect(
+      [...(select?.children ?? [])].map((c) => [
+        c.tagName,
+        c.getAttribute("label"),
+        c.children.length,
+      ]),
+    ).toEqual([
+      ["OPTION", null, 0],
+      ["OPTGROUP", "Places", 2],
+    ]);
+  });
+
   it("show a choice's options anew when its value is one it didn't have", async () => {
     // Arrange: options read when drawn, as a plugin may grow them.
     const { ctx, api } = testDock({ state });

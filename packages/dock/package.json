@@ -21,7 +21,7 @@
     "@modular-av/testing": "workspace:*"
   },
   "modularAV": {
-    "entryBudgetBytes": 94000,
-    "styleBudgetBytes": 41000
+    "entryBudgetBytes": 94500,
+    "styleBudgetBytes": 41500
   }
 }

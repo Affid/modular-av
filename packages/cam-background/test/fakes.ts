@@ -1,4 +1,5 @@
 import type { ModuleSetting } from "@modular-av/api";
+import { type GalleryStore, registerGallery } from "../src/gallery/store.ts";
 import type { SettingsApi } from "../src/settings.ts";
 import { MODULE_ID } from "../src/settings.ts";
 
@@ -36,4 +37,21 @@ export function fakeSettings(): SettingsApi & {
       values.set(full(MODULE_ID, key), value);
     },
   };
+}
+
+/** The gallery on a world setting, as a GM's page has it. */
+export function fakeGallery(stored?: unknown): GalleryStore {
+  let value = stored;
+  let onChange: () => void = () => undefined;
+  return registerGallery({
+    register(_module, _key, data) {
+      onChange = (data as { onChange: () => void }).onChange;
+    },
+    get: () => value ?? [],
+    set(_module, _key, next) {
+      value = JSON.parse(JSON.stringify(next)) as unknown;
+      onChange();
+      return Promise.resolve(next);
+    },
+  });
 }

@@ -220,14 +220,71 @@ function markPicked(radios: readonly HTMLButtonElement[], value: string): void {
   });
 }
 
-/** Whether `value` isn't among what is shown: the options grew. */
-const missing = (shown: readonly string[], value: string): boolean =>
-  !shown.includes(value);
+const sameOption = (a: ChoiceOption, b: ChoiceOption | undefined): boolean =>
+  a.value === b?.value &&
+  a.label === b.label &&
+  a.image === b.image &&
+  a.group === b.group;
+
+/** Whether the options changed since they were drawn. */
+const changed = (
+  drawn: readonly ChoiceOption[],
+  now: readonly ChoiceOption[],
+): boolean =>
+  drawn.length !== now.length || drawn.some((o, i) => !sameOption(o, now[i]));
+
+interface OptionGroup {
+  /** Undefined for options under no heading. */
+  readonly name: string | undefined;
+  readonly options: readonly ChoiceOption[];
+}
+
+/** The options by heading, in the order they come. */
+const grouped = (options: readonly ChoiceOption[]): readonly OptionGroup[] =>
+  options.reduce<readonly OptionGroup[]>((groups, option) => {
+    const last = groups.at(-1);
+    return last && last.name === option.group
+      ? [
+          ...groups.slice(0, -1),
+          { ...last, options: [...last.options, option] },
+        ]
+      : [...groups, { name: option.group, options: [option] }];
+  }, []);
+
+/** One heading's thumbnails. */
+function pictureGroup(
+  ctx: DockContext,
+  doc: Document,
+  { name }: OptionGroup,
+  radios: readonly HTMLElement[],
+): HTMLElement {
+  const pictures = el("div", {
+    doc,
+    className: "mav-control-pictures",
+    children: radios,
+  });
+  if (name === undefined) return pictures;
+  const label = ctx.text(name);
+  return el("div", {
+    doc,
+    className: "mav-control-picture-group",
+    attrs: { role: "group", "aria-label": label },
+    children: [
+      el("span", {
+        doc,
+        className: "mav-control-picture-heading",
+        attrs: { "aria-hidden": "true" },
+        text: label,
+      }),
+      pictures,
+    ],
+  });
+}
 
 /**
  * A choice whose options have pictures: a radio group of thumbnails, named
- * by their labels. Its options are read again when its value is one not
- * shown (a plugin may add one, e.g. the player's own image).
+ * by their labels, under their headings if they have any. Drawn anew when
+ * the options change (a GM's gallery, the player's own image).
  */
 function pictureChoice(
   ctx: DockContext,
@@ -238,29 +295,40 @@ function pictureChoice(
   const pick = (value: string): void => {
     run(ctx, alerts, () => control.set(value));
   };
+  let drawn: readonly ChoiceOption[] = [];
   let radios: readonly HTMLButtonElement[] = [];
   const group = el("div", {
     doc,
-    className: "mav-control-pictures",
+    className: "mav-control-picture-groups",
     attrs: { role: "radiogroup", "aria-label": ctx.text(control.label) },
   });
-  const draw = (): void => {
-    radios = control.options.map((o) => pictureRadio(ctx, doc, o, pick));
-    group.replaceChildren(...radios);
+  const draw = (options: readonly ChoiceOption[]): void => {
+    const groups = grouped(options).map((g) => ({
+      ...g,
+      radios: g.options.map((o) => pictureRadio(ctx, doc, o, pick)),
+    }));
+    drawn = options;
+    radios = groups.flatMap((g) => g.radios);
+    group.replaceChildren(
+      ...groups.map((g) => pictureGroup(ctx, doc, g, g.radios)),
+    );
   };
-  draw();
   rovingKeys(group, () => radios, pick);
   const off = follow(
     control.state,
     (value) => {
-      if (
-        missing(
-          radios.map((r) => r.dataset.value ?? ""),
-          value,
-        )
-      )
-        draw();
+      const options = control.options;
+      const focused = radios.find((r) => r === doc.activeElement)?.dataset
+        .value;
+      const redraw = changed(drawn, options);
+      if (redraw) draw(options);
       markPicked(radios, value);
+      if (!redraw || focused === undefined) return;
+      // One that is gone leaves the keyboard at the group's tab stop.
+      const again =
+        radios.find((r) => r.dataset.value === focused) ??
+        radios.find((r) => r.tabIndex === 0);
+      again?.focus();
     },
     ctx.onError,
   );
@@ -273,6 +341,27 @@ function pictureChoice(
   return { element, dispose: off };
 }
 
+/** A list's options, under their headings if they have any. */
+const listOptions = (
+  ctx: DockContext,
+  doc: Document,
+  options: readonly ChoiceOption[],
+): readonly HTMLElement[] =>
+  grouped(options).flatMap(({ name, options: own }) => {
+    const items = own.map((o) =>
+      el("option", { doc, text: ctx.text(o.label), attrs: { value: o.value } }),
+    );
+    return name === undefined
+      ? items
+      : [
+          el("optgroup", {
+            doc,
+            attrs: { label: ctx.text(name) },
+            children: items,
+          }),
+        ];
+  });
+
 function choice(
   ctx: DockContext,
   doc: Document,
@@ -283,26 +372,18 @@ function choice(
     return pictureChoice(ctx, doc, control, alerts);
   const id = uniqueId(doc, "mav-control");
   const select = el("select", { doc, attrs: { id } });
-  const draw = (): void => {
-    select.replaceChildren(
-      ...control.options.map((o) =>
-        el("option", {
-          doc,
-          text: ctx.text(o.label),
-          attrs: { value: o.value },
-        }),
-      ),
-    );
-  };
-  draw();
+  let drawn: readonly ChoiceOption[] = [];
   select.addEventListener("change", () => {
     run(ctx, alerts, () => control.set(select.value));
   });
   const off = follow(
     control.state,
     (value) => {
-      const shown = [...select.options].map((o) => o.value);
-      if (missing(shown, value)) draw();
+      const options = control.options;
+      if (changed(drawn, options)) {
+        drawn = options;
+        select.replaceChildren(...listOptions(ctx, doc, options));
+      }
       select.value = value;
     },
     ctx.onError,

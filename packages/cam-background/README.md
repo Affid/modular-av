@@ -17,13 +17,23 @@ and Chrome, Edge or another Chromium browser.
 | ![A player's camera with the room behind them](../../docs/images/cam-background-off.png) | ![The same camera with the room blurred](../../docs/images/cam-background-blur.png) | ![The same camera with a bookshelf in place of the room](../../docs/images/cam-background-replace.png) |
 
 - **Blur**, with a strength from light to strong.
-- **Replace**, with one of its images, Foundry's own backgrounds, or an
-  image you choose: from Foundry's files if you may browse them, or by
+- **Replace**, with an image from the GM's gallery (at first this module's
+  own and Foundry's backgrounds), or an image you choose: from Foundry's files if you may browse them, or by
   its address. An image on another server is loaded by your browser from
   that server, which needs to allow it.
 - **Quality**: Standard (the default) or High, which is cleaner around
   hair and takes a little more of your graphics card. High needs graphics
   acceleration in your browser; without it Standard is used.
+
+**The GM's gallery** decides what players pick from. A GM opens it with
+"Background gallery…" in the voice and video settings (Video) or in
+Foundry's module settings. Add a folder of images and it becomes a group,
+hidden until you show it; show or hide whole groups and single images,
+the module's own included. Players need no permission to browse files.
+Hiding an image doesn't take it from a player who is using it. The gallery
+belongs to the world. Hiding only keeps things off the players' list:
+someone who looks in the browser's console can still find the names and
+addresses of hidden groups and images, so keep real secrets out of them.
 
 It runs in a background thread of your browser and its graphics card:
 your page stays as responsive as without it. Its files come with the
@@ -46,8 +56,11 @@ For someone reading the code. How the modules fit together is in
   result with WebGL (`src/pipeline/`). `src/host.ts` starts the worker
   and watches that it stays alive; when it doesn't, the core keeps the
   camera off.
-- **Code**: about 3,250 lines in 27 files. The entry file is held under
-  11 KB and the worker under 240 KB; the worker loads only when a player
+- **The gallery** (`src/gallery/`): a world setting that a GM's window
+  writes and every player's list reads. The window loads when a GM first
+  opens it.
+- **Code**: about 4,350 lines in 40 files. The entry file is held under
+  16 KB and the worker under 240 KB; the worker loads only when a player
   turns the effect on.
 - **Third-party code**: `@mediapipe/tasks-vision` 1.1.1 (Apache-2.0),
   bundled into the worker, with its WebAssembly runtime copied from the
@@ -56,9 +69,11 @@ For someone reading the code. How the modules fit together is in
   against fixed SHA-256 hashes (`package.json`, `modularAV.downloads`).
   All of it ships in the module's zip.
 - **Network**: none of its own at run time. If a player chooses a
-  background image by address, their browser loads that image.
-  **Storage**: the player's choices, through the core's settings.
-- **Tests**: 11 unit test files (`pnpm vitest run
+  background image by address, their browser loads that
+  image; likewise the pictures of a gallery folder kept on S3.
+  **Storage**: the player's choices, through the core's settings, and the
+  GM's gallery, a world setting.
+- **Tests**: 12 unit test files (`pnpm vitest run
 packages/cam-background`) and 5 in a real browser (`pnpm playwright
 test packages/cam-background`). They include the shared video effect
   contract from `@modular-av/testing`, and a benchmark (`pnpm

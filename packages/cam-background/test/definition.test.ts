@@ -6,8 +6,9 @@ import {
   type DefinitionDeps,
 } from "../src/definition.ts";
 import type { BackgroundEffect, HostOptions } from "../src/host.ts";
+import { PRESET_IMAGES } from "../src/presets.ts";
 import { MODULE_ID, registerSettings } from "../src/settings.ts";
-import { fakeSettings } from "./fakes.ts";
+import { fakeGallery, fakeSettings } from "./fakes.ts";
 
 const context = (): EffectContext => ({
   signal: new AbortController().signal,
@@ -43,7 +44,7 @@ function setup(): {
   readonly errors: unknown[];
 } {
   const settings = fakeSettings();
-  const observed = registerSettings(settings);
+  const observed = registerSettings(settings, fakeGallery());
   const host = fakeHost();
   const errors: unknown[] = [];
   const deps: DefinitionDeps = {
@@ -132,6 +133,23 @@ describe("the camera background effects", () => {
       mode: "replace",
       image: "/ui/backgrounds/setup.webp",
     });
+  });
+
+  it("keep the default image as the player's once it runs, not if it fails", async () => {
+    const { definitions, settings, host } = setup();
+    host.start = () => Promise.reject(new Error("no image"));
+    const failing = await definitions[1]?.create(context());
+    await expect(failing?.start({} as MediaStreamTrack)).rejects.toThrow();
+    expect(settings.get(MODULE_ID, "image")).toBe("");
+
+    host.start = () => Promise.resolve({ id: "out" } as MediaStreamTrack);
+    const blur = await definitions[0]?.create(context());
+    await blur?.start({} as MediaStreamTrack);
+    expect(settings.get(MODULE_ID, "image")).toBe("");
+    const replace = await definitions[1]?.create(context());
+    await replace?.start({} as MediaStreamTrack);
+
+    expect(settings.get(MODULE_ID, "image")).toBe(PRESET_IMAGES[0]?.path);
   });
 
   it("follow setting changes while they run, until disposed", async () => {
