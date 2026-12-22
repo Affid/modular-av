@@ -204,6 +204,7 @@ test("a player adds an image from their computer, until the GM says no", async (
   await expect(own.getByRole("radio")).toHaveCount(2);
   await expect(own.getByRole("radio", { name: "cellar" })).toBeChecked();
   await expect(own.locator("img").first()).toHaveAttribute("src", /^blob:/);
+  await expect(images.getByRole("radio", { checked: true })).toHaveCount(1);
   await player.page.screenshot({ path: test.info().outputPath("own.png") });
   await settings.getByRole("button", { name: "Remove this image" }).click();
   await expect(own.getByRole("radio")).toHaveCount(1);

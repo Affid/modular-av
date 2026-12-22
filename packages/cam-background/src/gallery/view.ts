@@ -72,17 +72,15 @@ function patientDraw(list: HTMLElement, draw: () => void): () => void {
 function ruleSwitch(
   ctx: GalleryContext,
   doc: Document,
-  allow: (allowed: boolean) => void,
+  allow: (allowed: boolean, refused: () => void) => void,
 ): GalleryView {
   const own = el("input", { doc, attrs: { type: "checkbox" } });
   const show = (): void => {
     own.checked = ctx.rule.get();
   };
   own.addEventListener("change", () => {
-    const wanted = own.checked;
-    // Drawn as it is until saved: a refused change shows as not made.
-    show();
-    allow(wanted);
+    // Shown as it is again if Foundry refuses.
+    allow(own.checked, show);
   });
   show();
   const element = el("label", {
@@ -123,8 +121,8 @@ export function renderGallery(ctx: GalleryContext, doc: Document): GalleryView {
   add.addEventListener("click", () => {
     actions.add();
   });
-  const rule = ruleSwitch(ctx, doc, (allowed) => {
-    actions.allowOwn(allowed);
+  const rule = ruleSwitch(ctx, doc, (allowed, refused) => {
+    actions.allowOwn(allowed, refused);
   });
   draw();
   const off = ctx.store.subscribe(draw);

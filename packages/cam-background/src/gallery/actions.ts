@@ -44,7 +44,10 @@ async function imagesOf(
 
 export function createActions(
   deps: ActionsDeps,
-): GalleryActions & { add(): void; allowOwn(allowed: boolean): void } {
+): GalleryActions & {
+  add(): void;
+  allowOwn(allowed: boolean, refused: () => void): void;
+} {
   const { ctx, tell, redraw } = deps;
   // Groups players don't see start folded; one just added doesn't.
   let folded: ReadonlySet<string> = new Set(
@@ -103,8 +106,15 @@ export function createActions(
         await ctx.store.edit((g) => relocateFolder(g, id, folder, files));
       });
     },
-    allowOwn: (allowed) => {
-      run(() => ctx.rule.set(allowed));
+    allowOwn: (allowed, refused) => {
+      run(async () => {
+        try {
+          await ctx.rule.set(allowed);
+        } catch (error: unknown) {
+          refused();
+          throw error;
+        }
+      });
     },
     add: () => {
       run(async () => {

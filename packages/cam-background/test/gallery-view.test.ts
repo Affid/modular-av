@@ -152,7 +152,7 @@ describe("the GM's gallery", () => {
   });
 
   it("lets the GM stop players' own images, and follows another GM", async () => {
-    const { find, rule } = setup();
+    const { alert, find, rule } = setup();
     const box = find(".mav-gallery-rule input") as HTMLInputElement;
     expect(box.checked).toBe(true);
 
@@ -162,6 +162,12 @@ describe("the GM's gallery", () => {
 
     await rule.set(true);
     expect(box.checked).toBe(true);
+
+    // Refused: said so, and shown as it still is.
+    vi.spyOn(rule, "set").mockRejectedValue(new Error("refused"));
+    box.click();
+    await settle();
+    expect([box.checked, alert()]).toEqual([true, "failed"]);
   });
 
   it("keeps the keyboard in the list when a group is removed", async () => {
