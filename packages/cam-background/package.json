@@ -19,7 +19,7 @@
     "@modular-av/testing": "workspace:*"
   },
   "modularAV": {
-    "entryBudgetBytes": 16000,
+    "entryBudgetBytes": 23500,
     "workerBudgetBytes": 240000,
     "workers": {
       "worker.js": "src/worker/main.ts"

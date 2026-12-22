@@ -5,13 +5,14 @@ import type {
   SettingTexts,
   SettingType,
 } from "@modular-av/api";
+import { withCurrent, withOwn } from "./choices.ts";
 import { MODULE_ID } from "./constants.ts";
 import {
   type Gallery,
   type GroupedChoice,
   groupChoices,
-  imageLabel,
 } from "./gallery/model.ts";
+import { addingError, isOwnPath, type OwnImages } from "./own/own-images.ts";
 import { PRESET_IMAGES } from "./presets.ts";
 
 export { MODULE_ID } from "./constants.ts";
@@ -36,8 +37,16 @@ export const SETTINGS = {
 
 const DEFAULT_IMAGE = PRESET_IMAGES[0]?.path ?? "";
 
-/** Tells listeners about the GM's gallery, among the settings' keys. */
-const GALLERY = "gallery";
+/** Where the images to pick from come from, besides the settings. */
+export interface ImageSources {
+  readonly gallery: Observable<Gallery>;
+  readonly own: OwnImages;
+  /** Whether this user may use images of their own (a GM's rule). */
+  readonly ownAllowed: Observable<boolean>;
+}
+
+/** Tells listeners about the sources, among the settings' keys. */
+const SOURCES = "sources";
 
 /**
  * What this computer can run stays with the device (the quality); what the
@@ -46,12 +55,15 @@ const GALLERY = "gallery";
  */
 export function registerSettings(
   settings: SettingsApi,
-  gallery: Observable<Gallery>,
+  sources: ImageSources,
 ): CameraBackgroundSettings {
-  const observed = settingsOf(settings, gallery);
-  gallery.subscribe(() => {
-    observed.changed(GALLERY);
-  });
+  const observed = settingsOf(settings, sources);
+  const changed = (): void => {
+    observed.changed(SOURCES);
+  };
+  sources.gallery.subscribe(changed);
+  sources.own.subscribe(changed);
+  sources.ownAllowed.subscribe(changed);
   const keep = (
     key: string,
     storage: SettingStorage,
@@ -89,15 +101,25 @@ export interface CameraBackgroundSettings {
   readonly strength: Observable<number>;
   /**
    * The chosen image's path or address; before the player chose one, the
-   * default, or the first the GM shows if that is hidden. Also told when what there is to pick changes.
+   * default, or the first the GM shows if that is hidden. Also told when
+   * what there is to pick changes.
    */
   readonly image: Observable<string>;
   /**
-   * What to pick from: the GM's gallery, then the player's own image if
-   * they picked one. The chosen image comes first when the GM has hidden
-   * it since: it stays until the player picks another.
+   * What to pick from: the GM's gallery, then the player's own images if
+   * the GM lets them. The chosen image comes first when it is no longer
+   * offered: it stays until the player picks another.
    */
   readonly images: Observable<readonly GroupedChoice[]>;
+  readonly ownAllowed: Observable<boolean>;
+  /** Whether the chosen image is one of the player's own. */
+  readonly isOwn: Observable<boolean>;
+  /** Reads the player's own images, before one is used or shown. */
+  loadOwn(): Promise<void>;
+  /** Adds them and uses the last; rejects with what couldn't be added. */
+  addOwn(files: readonly File[]): Promise<void>;
+  /** Takes the chosen image, one of the player's own, off their list. */
+  removeOwn(): Promise<void>;
   /**
    * Saves the image in use as the player's, so no gallery change moves it;
    * not one the GM hides, used only because nothing is shown.
@@ -152,57 +174,73 @@ function keyedListeners(): {
   };
 }
 
-/** The player's own image last, unless the gallery has it. */
-const withOwn = (
-  choices: readonly GroupedChoice[],
-  own: string,
-): readonly GroupedChoice[] =>
-  !own || choices.some((c) => c.path === own)
-    ? choices
-    : [
-        ...choices,
-        {
-          path: own,
-          label: `${MODULE_ID}.images.custom`,
-          group: `${MODULE_ID}.groups.own`,
-        },
-      ];
-
-/** The image in use first, if it is no longer among the choices. */
-function withCurrent(
-  choices: readonly GroupedChoice[],
-  path: string,
-  gallery: Gallery,
-): readonly GroupedChoice[] {
-  if (choices.some((c) => c.path === path)) return choices;
-  const known = gallery.flatMap((g) => g.images).find((i) => i.path === path);
-  const label = known?.label ?? imageLabel(path);
-  return [{ path, label, group: `${MODULE_ID}.groups.inUse` }, ...choices];
+/** Reading, adding and removing the player's own images. */
+function ownCommands(deps: {
+  readonly own: OwnImages;
+  readonly ownAllowed: Observable<boolean>;
+  readonly isOwn: () => boolean;
+  readonly image: () => string;
+  readonly save: (key: string, value: unknown) => Promise<void>;
+}): Pick<CameraBackgroundSettings, "loadOwn" | "addOwn" | "removeOwn"> {
+  const { own, ownAllowed, isOwn, image, save } = deps;
+  return {
+    loadOwn: () => own.load(),
+    async addOwn(files) {
+      // Asked again: the GM may have said no while the player chose.
+      if (!ownAllowed.get()) return;
+      const { last, failures } = await own.add(files);
+      if (last) await save(SETTINGS.image, last);
+      const error = addingError(failures);
+      if (error) throw error;
+    },
+    async removeOwn() {
+      if (!isOwn()) return;
+      const path = image();
+      await save(SETTINGS.image, "");
+      if (isOwnPath(path)) await own.remove(path);
+      else await save(SETTINGS.customImage, "");
+    },
+  };
 }
 
 /** The settings as observables; `changed` tells the key's listeners. */
 function settingsOf(
   settings: SettingsApi,
-  gallery: Observable<Gallery>,
+  { gallery, own, ownAllowed }: ImageSources,
 ): CameraBackgroundSettings & {
   changed(key: string): void;
 } {
   const get = (key: string): unknown => settings.get(MODULE_ID, key);
   const { observable, changed } = keyedListeners();
-  const saved = (): string => readText(get(SETTINGS.image), "");
-  const offered = (): readonly GroupedChoice[] =>
-    withOwn(
-      groupChoices(gallery.get()),
-      readText(get(SETTINGS.customImage), ""),
-    );
+  const stored = (): string => readText(get(SETTINGS.image), "");
+  const custom = (): string => readText(get(SETTINGS.customImage), "");
+  /** One of the player's own that isn't in this browser: as if none. */
+  const saved = (): string => {
+    const path = stored();
+    const missing =
+      isOwnPath(path) && own.get().loaded && own.url(path) === null;
+    return missing ? "" : path;
+  };
+  const offered = (): readonly GroupedChoice[] => {
+    const choices = groupChoices(gallery.get());
+    return ownAllowed.get() ? withOwn(choices, own.get(), custom()) : choices;
+  };
   const isOffered = (path: string): boolean =>
     offered().some((choice) => choice.path === path);
   const image = (): string =>
     saved() ||
     (isOffered(DEFAULT_IMAGE)
       ? DEFAULT_IMAGE
-      : (offered()[0]?.path ?? DEFAULT_IMAGE));
-  const imageKeys = [SETTINGS.image, SETTINGS.customImage, GALLERY];
+      : // Never one of the player's own: those are sent only once picked.
+        (groupChoices(gallery.get())[0]?.path ?? DEFAULT_IMAGE));
+  const isOwn = (): boolean =>
+    isOwnPath(image()) ||
+    // One the GM's gallery has too is theirs to offer.
+    (custom() === image() &&
+      !groupChoices(gallery.get()).some((c) => c.path === image()));
+  const imageKeys = [SETTINGS.image, SETTINGS.customImage, SOURCES];
+  const save = (key: string, value: unknown): Promise<void> =>
+    settings.set(MODULE_ID, key, value);
   return {
     quality: observable([SETTINGS.quality], () =>
       readQuality(get(SETTINGS.quality)),
@@ -212,15 +250,16 @@ function settingsOf(
     ),
     image: observable(imageKeys, image),
     images: observable(imageKeys, () =>
-      withCurrent(offered(), image(), gallery.get()),
+      withCurrent(offered(), image(), gallery.get(), own.get()),
     ),
+    ownAllowed,
+    isOwn: observable(imageKeys, isOwn),
+    ...ownCommands({ own, ownAllowed, isOwn, image, save }),
     async keepImage() {
-      if (!saved() && isOffered(image()))
-        await settings.set(MODULE_ID, SETTINGS.image, image());
+      // Another device's own image stays the player's choice there.
+      if (!stored() && isOffered(image())) await save(SETTINGS.image, image());
     },
-    async set(key, value) {
-      await settings.set(MODULE_ID, SETTINGS[key], value);
-    },
+    set: (key, value) => save(SETTINGS[key], value),
     changed,
   };
 }

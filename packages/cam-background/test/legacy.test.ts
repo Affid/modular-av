@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { importLegacy, legacyBackground } from "../src/legacy.ts";
 import { MODULE_ID, registerSettings } from "../src/settings.ts";
-import { fakeGallery, fakeSettings } from "./fakes.ts";
+import { fakeSettings, fakeSources } from "./fakes.ts";
 
 /** Foundry keeps client settings in localStorage as JSON. */
 const old = (values: Record<string, unknown>) => ({
@@ -52,7 +52,7 @@ describe("the camera background a player had in LiveKit AVClient", () => {
 
   it("is brought over once: settings, then the effect turned on", async () => {
     const settings = fakeSettings();
-    const observed = registerSettings(settings, fakeGallery());
+    const observed = registerSettings(settings, fakeSources());
     const turned: string[] = [];
 
     await importLegacy({

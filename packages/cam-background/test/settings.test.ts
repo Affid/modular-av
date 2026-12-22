@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { addFolder, showGroup, showImage } from "../src/gallery/edit.ts";
 import { PRESET_IMAGES } from "../src/presets.ts";
 import { imageUrl, MODULE_ID, registerSettings } from "../src/settings.ts";
-import { fakeGallery, fakeSettings } from "./fakes.ts";
+import { fakeGallery, fakeSettings, fakeSources } from "./fakes.ts";
 
 describe("the camera background's settings", () => {
   it("keep the quality with the device, and the strength and images with the player", () => {
     const settings = fakeSettings();
 
-    registerSettings(settings, fakeGallery());
+    registerSettings(settings, fakeSources());
 
     expect(settings.configs()).toMatchObject({
       quality: {
@@ -30,7 +30,7 @@ describe("the camera background's settings", () => {
 
   it("read back what was saved, and fall back on anything else", () => {
     const settings = fakeSettings();
-    const read = registerSettings(settings, fakeGallery());
+    const read = registerSettings(settings, fakeSources());
 
     settings.store("quality", "high");
     settings.store("blurStrength", 0.8);
@@ -45,7 +45,7 @@ describe("the camera background's settings", () => {
 
   it("tell listeners when a setting changes", async () => {
     const settings = fakeSettings();
-    const read = registerSettings(settings, fakeGallery());
+    const read = registerSettings(settings, fakeSources());
     const seen: number[] = [];
     const off = read.strength.subscribe((v) => seen.push(v));
 
@@ -58,7 +58,7 @@ describe("the camera background's settings", () => {
 
   it("offer our images and Foundry's own, then the player's", () => {
     const settings = fakeSettings();
-    const read = registerSettings(settings, fakeGallery());
+    const read = registerSettings(settings, fakeSources());
     expect(read.images.get().map((i) => i.path)).toEqual(
       PRESET_IMAGES.map((i) => i.path),
     );
@@ -76,7 +76,7 @@ describe("the camera background's settings", () => {
     // Arrange: the player uses the night sky.
     const [study, night, forest] = PRESET_IMAGES.map((i) => i.path);
     const gallery = fakeGallery();
-    const read = registerSettings(fakeSettings(), gallery);
+    const read = registerSettings(fakeSettings(), fakeSources({ gallery }));
     await read.set("image", night);
     let told = 0;
     read.image.subscribe(() => (told += 1));
@@ -106,7 +106,7 @@ describe("the camera background's settings", () => {
 
   it("start from the default while the GM shows it, whatever comes before", async () => {
     const gallery = fakeGallery();
-    const read = registerSettings(fakeSettings(), gallery);
+    const read = registerSettings(fakeSettings(), fakeSources({ gallery }));
 
     await gallery.edit((g) =>
       showGroup(
@@ -127,7 +127,7 @@ describe("the camera background's settings", () => {
   it("start from the first image shown if the default is hidden, and keep it once in use", async () => {
     const [study, night] = PRESET_IMAGES.map((i) => i.path);
     const gallery = fakeGallery();
-    const read = registerSettings(fakeSettings(), gallery);
+    const read = registerSettings(fakeSettings(), fakeSources({ gallery }));
     await gallery.edit((g) => showImage(g, "built-in", study ?? "", false));
     expect(read.image.get()).toBe(night);
 
@@ -140,7 +140,7 @@ describe("the camera background's settings", () => {
   it("have an image to start with even when the GM shows none", async () => {
     const gallery = fakeGallery();
     const settings = fakeSettings();
-    const read = registerSettings(settings, gallery);
+    const read = registerSettings(settings, fakeSources({ gallery }));
 
     await gallery.edit((g) =>
       g.reduce((all, { id }) => showGroup(all, id, false), g),

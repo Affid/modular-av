@@ -3,6 +3,7 @@ import { MODULE_ID } from "../constants.ts";
 import { type Gallery, readGallery, storedGallery } from "./model.ts";
 
 export const GALLERY_SETTING = "gallery";
+export const OWN_IMAGES_SETTING = "playersOwnImages";
 
 /** The slice of Foundry's settings the gallery uses: a world setting. */
 export interface WorldSettings {
@@ -54,6 +55,40 @@ export function registerGallery(settings: WorldSettings): GalleryStore {
       const saved = last.then(save, save);
       last = saved;
       await saved;
+    },
+  };
+}
+
+export interface OwnImagesRule extends Observable<boolean> {
+  set(allowed: boolean): Promise<void>;
+}
+
+/** The world's rule: whether players may use images of their own. */
+export function registerOwnImagesRule(settings: WorldSettings): OwnImagesRule {
+  const listeners = new Set<(allowed: boolean) => void>();
+  let read: boolean | null = null;
+  const get = (): boolean =>
+    (read ??= settings.get(MODULE_ID, OWN_IMAGES_SETTING) !== false);
+  settings.register(MODULE_ID, OWN_IMAGES_SETTING, {
+    scope: "world",
+    config: false,
+    type: Boolean,
+    default: true,
+    onChange: () => {
+      read = null;
+      for (const listener of [...listeners]) listener(get());
+    },
+  });
+  return {
+    get,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    async set(allowed) {
+      await settings.set(MODULE_ID, OWN_IMAGES_SETTING, allowed);
     },
   };
 }

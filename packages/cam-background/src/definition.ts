@@ -2,6 +2,7 @@ import type { EffectContext, VideoEffectDefinition } from "@modular-av/api";
 import type * as EffectModule from "./effect.ts";
 import type * as HostModule from "./host.ts";
 import type { Mode } from "./pipeline/pipeline.ts";
+import { isOwnPath } from "./own/own-images.ts";
 import { type CameraBackgroundSettings, MODULE_ID } from "./settings.ts";
 
 export { FILES } from "./files.ts";
@@ -9,8 +10,8 @@ export { FILES } from "./files.ts";
 export interface DefinitionDeps {
   /** Resolves a path in this module's directory. */
   readonly assetUrl: (path: string) => string;
-  /** Foundry's route for a path on its server. */
-  readonly route: (path: string) => string;
+  /** Where to load an image from by its path, or null if it isn't one. */
+  readonly imageUrl: (path: string) => string | null;
   readonly settings: CameraBackgroundSettings;
   /** The page's side of the effect, lazy chunks. */
   readonly loadHost: () => Promise<HostApi>;
@@ -76,6 +77,9 @@ function definition(mode: Mode, deps: DefinitionDeps): VideoEffectDefinition {
         deps.loadEffect(),
         deps.loadHost(),
       ]);
+      // Only for one of the player's own: nothing else waits for storage.
+      if (mode === "replace" && isOwnPath(deps.settings.image.get()))
+        await deps.settings.loadOwn();
       context.signal.throwIfAborted();
       return startBackground(mode, { ...deps, host }, context);
     },

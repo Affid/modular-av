@@ -392,6 +392,42 @@ describe("quick controls", () => {
     expect(focused()).toBe("b");
   });
 
+  it("shows a control only while it is available", () => {
+    const { ctx, api } = testDock({ state });
+    const available = cell(false);
+    api.contributions.register({
+      kind: "control",
+      place: "quick",
+      type: "button",
+      id: "x.before",
+      label: "Before",
+      run: () => Promise.resolve(),
+    });
+    api.contributions.register({
+      kind: "control",
+      place: "quick",
+      type: "button",
+      id: "x.add",
+      label: "Add",
+      available,
+      run: () => Promise.resolve(),
+    });
+    const popover = openQuickControls(ctx, anchor());
+    const control = [
+      ...popover.element.querySelectorAll<HTMLElement>(".mav-control"),
+    ].find((c) => c.textContent.includes("Add"));
+    if (!control) throw new Error("no control");
+    expect(control.hidden).toBe(true);
+
+    available.set(true);
+    expect(control.hidden).toBe(false);
+
+    // Hidden under the keyboard: it goes to the control before.
+    control.querySelector("button")?.focus();
+    available.set(false);
+    expect(document.activeElement?.textContent).toContain("Before");
+  });
+
   it("puts a list's options under their headings", () => {
     const { ctx, api } = testDock({ state });
     api.contributions.register({

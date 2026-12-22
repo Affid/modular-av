@@ -4,7 +4,7 @@ import { FILES } from "./files.ts";
 import { ImageLoadError } from "./errors.ts";
 import type { BackgroundEffect, Insertable } from "./host.ts";
 import type { Mode } from "./pipeline/pipeline.ts";
-import { imageUrl, type Quality } from "./settings.ts";
+import type { Quality } from "./settings.ts";
 
 /** Chromium's insertable streams (isSupported checked they exist). */
 const streams = (): {
@@ -39,7 +39,7 @@ function applier(
   const image = (path: string): void => {
     if (mode !== "replace" || path === applied.image) return;
     applied.image = path;
-    const url = imageUrl(path, deps.route);
+    const url = deps.imageUrl(path);
     if (!url) {
       deps.onError(new ImageLoadError(`Not an image address: ${path}`));
       return;
@@ -103,7 +103,7 @@ export function startBackground(
     image: deps.settings.image.get(),
   };
   const path = applied.image;
-  const image = mode === "replace" ? imageUrl(path, deps.route) : null;
+  const image = mode === "replace" ? deps.imageUrl(path) : null;
   if (mode === "replace" && !image)
     throw new ImageLoadError(`Not an image address: ${path}`);
   const effect = host.createHost({

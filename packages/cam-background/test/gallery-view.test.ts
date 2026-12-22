@@ -12,7 +12,7 @@ import { type GalleryFolder, MAX_IMAGES } from "../src/gallery/model.ts";
 import { renderGallery } from "../src/gallery/view.ts";
 import { createGalleryWindow } from "../src/gallery/window.ts";
 import { MODULE_ID } from "../src/settings.ts";
-import { fakeGallery } from "./fakes.ts";
+import { fakeGallery, fakeRule } from "./fakes.ts";
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -29,10 +29,12 @@ function setup(files: Readonly<Record<string, readonly string[]>> = {}) {
     ...files,
   };
   const store = fakeGallery();
+  const rule = fakeRule();
   const errors: unknown[] = [];
   let ids = 0;
   const ctx: GalleryContext = {
     store,
+    rule,
     t: (key, data) => [key, ...Object.values(data ?? {})].join(" "),
     text: (label) => label,
     url: (path) => `/${path}`,
@@ -59,6 +61,7 @@ function setup(files: Readonly<Record<string, readonly string[]>> = {}) {
   };
   return {
     store,
+    rule,
     view,
     errors,
     find,
@@ -148,6 +151,25 @@ describe("the GM's gallery", () => {
     expect(key("foundry:shown").getAttribute("aria-checked")).toBe("false");
   });
 
+  it("lets the GM stop players' own images, and follows another GM", async () => {
+    const { alert, find, rule } = setup();
+    const box = find(".mav-gallery-rule input") as HTMLInputElement;
+    expect(box.checked).toBe(true);
+
+    box.click();
+    await settle();
+    expect([rule.get(), box.checked]).toEqual([false, false]);
+
+    await rule.set(true);
+    expect(box.checked).toBe(true);
+
+    // Refused: said so, and shown as it still is.
+    vi.spyOn(rule, "set").mockRejectedValue(new Error("refused"));
+    box.click();
+    await settle();
+    expect([box.checked, alert()]).toEqual([true, "failed"]);
+  });
+
   it("keeps the keyboard in the list when a group is removed", async () => {
     const { click, key } = setup();
     await click(".mav-gallery-add");
@@ -232,7 +254,7 @@ describe("the GM's gallery", () => {
 
   it("offers no rename or removal of the presets", () => {
     const { view } = setup();
-    expect(view.element.querySelectorAll("input")).toHaveLength(0);
+    expect(view.element.querySelectorAll("section input")).toHaveLength(0);
     expect(view.element.querySelectorAll('[data-key$=":remove"]')).toHaveLength(
       0,
     );

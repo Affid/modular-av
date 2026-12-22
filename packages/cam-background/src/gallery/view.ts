@@ -68,6 +68,29 @@ function patientDraw(list: HTMLElement, draw: () => void): () => void {
   return ask;
 }
 
+/** Whether players may use images of their own. */
+function ruleSwitch(
+  ctx: GalleryContext,
+  doc: Document,
+  allow: (allowed: boolean, refused: () => void) => void,
+): GalleryView {
+  const own = el("input", { doc, attrs: { type: "checkbox" } });
+  const show = (): void => {
+    own.checked = ctx.rule.get();
+  };
+  own.addEventListener("change", () => {
+    // Shown as it is again if Foundry refuses.
+    allow(own.checked, show);
+  });
+  show();
+  const element = el("label", {
+    doc,
+    className: "mav-gallery-rule",
+    children: [own, el("span", { doc, text: ctx.t("ownAllowed") })],
+  });
+  return { element, dispose: ctx.rule.subscribe(show) };
+}
+
 /** The GM's gallery: which backgrounds the players may pick. */
 export function renderGallery(ctx: GalleryContext, doc: Document): GalleryView {
   const alert = el("p", {
@@ -98,6 +121,9 @@ export function renderGallery(ctx: GalleryContext, doc: Document): GalleryView {
   add.addEventListener("click", () => {
     actions.add();
   });
+  const rule = ruleSwitch(ctx, doc, (allowed, refused) => {
+    actions.allowOwn(allowed, refused);
+  });
   draw();
   const off = ctx.store.subscribe(draw);
   const element = el("div", {
@@ -109,9 +135,16 @@ export function renderGallery(ctx: GalleryContext, doc: Document): GalleryView {
         className: "mav-gallery-top",
         children: [el("p", { doc, text: ctx.t("intro") }), add],
       }),
+      rule.element,
       alert,
       list,
     ],
   });
-  return { element, dispose: off };
+  return {
+    element,
+    dispose() {
+      off();
+      rule.dispose();
+    },
+  };
 }

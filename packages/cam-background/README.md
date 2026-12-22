@@ -18,9 +18,15 @@ and Chrome, Edge or another Chromium browser.
 
 - **Blur**, with a strength from light to strong.
 - **Replace**, with an image from the GM's gallery (at first this module's
-  own and Foundry's backgrounds), or an image you choose: from Foundry's files if you may browse them, or by
-  its address. An image on another server is loaded by your browser from
-  that server, which needs to allow it.
+  own and Foundry's backgrounds) or with images of your own: from your
+  computer, from Foundry's files if you may browse them, or by address.
+  Files from your computer, and their names, stay in this browser: they
+  are never uploaded, other people see them only behind you on camera,
+  and they aren't on your other devices or in other worlds. Someone who
+  uses the same browser, or another module, could still find them. An
+  address you use is saved in the world, where others can read it.
+  An image on another server is loaded
+  by your browser from that server, which needs to allow it.
 - **Quality**: Standard (the default) or High, which is cleaner around
   hair and takes a little more of your graphics card. High needs graphics
   acceleration in your browser; without it Standard is used.
@@ -30,6 +36,10 @@ and Chrome, Edge or another Chromium browser.
 Foundry's module settings. Add a folder of images and it becomes a group,
 hidden until you show it; show or hide whole groups and single images,
 the module's own included. Players need no permission to browse files.
+"Players can use their own images" in the same window takes away the
+buttons that add files and addresses, and the player's own images from
+their list; one in use stays until they pick another. It is a rule for
+the windows, not a lock.
 Hiding an image doesn't take it from a player who is using it. The gallery
 belongs to the world. Hiding only keeps things off the players' list:
 someone who looks in the browser's console can still find the names and
@@ -59,8 +69,11 @@ For someone reading the code. How the modules fit together is in
 - **The gallery** (`src/gallery/`): a world setting that a GM's window
   writes and every player's list reads. The window loads when a GM first
   opens it.
-- **Code**: about 4,350 lines in 40 files. The entry file is held under
-  16 KB and the worker under 240 KB; the worker loads only when a player
+- **A player's own images** (`src/own/`): kept in the browser's IndexedDB,
+  made no larger than 1920 pixels when added. The image setting holds
+  only "own:" and an id.
+- **Code**: about 4,980 lines in 44 files. The entry file is held under
+  23.5 KB and the worker under 240 KB; the worker loads only when a player
   turns the effect on.
 - **Third-party code**: `@mediapipe/tasks-vision` 1.1.1 (Apache-2.0),
   bundled into the worker, with its WebAssembly runtime copied from the
@@ -72,7 +85,8 @@ For someone reading the code. How the modules fit together is in
   background image by address, their browser loads that
   image; likewise the pictures of a gallery folder kept on S3.
   **Storage**: the player's choices, through the core's settings, and the
-  GM's gallery, a world setting.
+  GM's gallery and rule, world settings; a player's own images, in the
+  browser's IndexedDB.
 - **Tests**: 12 unit test files (`pnpm vitest run
 packages/cam-background`) and 5 in a real browser (`pnpm playwright
 test packages/cam-background`). They include the shared video effect

@@ -18,6 +18,11 @@ interface ItemBase {
   readonly icon?: string;
 }
 
+interface ControlBase extends ItemBase {
+  /** False hides the control for now; always there if not given. */
+  readonly available?: Observable<boolean>;
+}
+
 export interface ToggleState {
   readonly on: boolean;
   /** Shown but can't be changed now. */
@@ -26,7 +31,7 @@ export interface ToggleState {
   readonly busy?: boolean;
 }
 
-export interface ToggleControl extends ItemBase {
+export interface ToggleControl extends ControlBase {
   readonly type: "toggle";
   readonly state: Observable<ToggleState>;
   set(on: boolean): Promise<void>;
@@ -34,7 +39,7 @@ export interface ToggleControl extends ItemBase {
   readonly controls?: readonly Control[];
 }
 
-export interface RangeControl extends ItemBase {
+export interface RangeControl extends ControlBase {
   readonly type: "range";
   readonly min: number;
   readonly max: number;
@@ -60,7 +65,7 @@ export interface ChoiceOption {
   readonly group?: Label;
 }
 
-export interface ChoiceControl extends ItemBase {
+export interface ChoiceControl extends ControlBase {
   readonly type: "choice";
   /** Read when drawn and again whenever `state` tells: they may change. */
   readonly options: readonly ChoiceOption[];
@@ -68,7 +73,7 @@ export interface ChoiceControl extends ItemBase {
   set(value: string): Promise<void>;
 }
 
-export interface ButtonControl extends ItemBase {
+export interface ButtonControl extends ControlBase {
   readonly type: "button";
   run(): Promise<void>;
 }

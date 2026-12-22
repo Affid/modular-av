@@ -1,6 +1,11 @@
 import type { AVState } from "@modular-av/api";
 import type {} from "@modular-av/testing/harness";
+import { fileURLToPath } from "node:url";
 import { expect, type Page, test } from "@playwright/test";
+import type * as LibraryModule from "../../src/own/library.ts";
+
+/** Served by the harness's Vite, as the module's own import is. */
+const LIBRARY = `/@fs${fileURLToPath(new URL("../../src/own/library.ts", import.meta.url))}`;
 
 /**
  * The module in the harness with the core and the mock service, on the
@@ -157,5 +162,80 @@ test("blur sends the camera with the shelf behind the person blurred and the fac
     description: `shelf ${raw.shelf.toFixed(1)} → ${sent.shelf.toFixed(1)}, face ${raw.face.toFixed(1)} → ${sent.face.toFixed(1)}`,
   });
   expect(sent.shelf).toBeLessThan(raw.shelf * 0.4);
+  expect(sent.face).toBeGreaterThan(raw.face * 0.6);
+});
+
+test("an own image from the computer replaces the background, and is there after a reload", async ({
+  page,
+}) => {
+  // Arrange: a photo larger than any camera.
+  await page.goto("/?module=cam-background&service=mock");
+  await page.waitForFunction(() => window.harness !== undefined);
+  const owner = await page.evaluate(() => {
+    const { game } = globalThis as unknown as {
+      game: { world: { id: string }; userId: string | null };
+    };
+    return `${game.world.id}.${game.userId ?? ""}`;
+  });
+  const stored = await page.evaluate(
+    async ({ path, owner }) => {
+      const { openLibrary, prepareImage } = (await import(
+        path
+      )) as typeof LibraryModule;
+      const canvas = new OffscreenCanvas(4000, 1000);
+      canvas.getContext("2d")?.fillRect(0, 0, 4000, 1000);
+      const photo = await canvas.convertToBlob();
+      const image = await prepareImage(new File([photo], "my_attic.png"));
+      const { width, height } = await createImageBitmap(image.blob);
+      const library = openLibrary(owner);
+      await openLibrary("someone.else").add({ ...image, id: "theirs" });
+      await library.add({ ...image, id: "first" });
+      await library.add({ ...image, id: "second" });
+      await library.remove("first");
+      const text = new File(["not an image"], "notes.txt");
+      const refused = await prepareImage(text).then(
+        () => null,
+        (error: unknown) => (error as Error).name,
+      );
+      const ids = (await library.list()).map((i) => i.id);
+      return { width, height, refused, ids };
+    },
+    { path: LIBRARY, owner },
+  );
+  expect(stored).toEqual({
+    width: 1920,
+    height: 480,
+    refused: "ImageLoadError",
+    ids: ["second"],
+  });
+
+  // Act
+  await page.reload();
+  await page.waitForFunction(() => window.harness !== undefined);
+  await page.evaluate(() =>
+    (
+      window.harness?.client.game.modules.get("modular-av")?.api as {
+        settings: {
+          set(module: string, key: string, value: unknown): Promise<void>;
+        };
+      }
+    ).settings.set("modular-av-cam-background", "image", "own:second"),
+  );
+  await setEffect(page, "background-replace", true);
+
+  // Assert: the plain picture is behind the person, not the shelf.
+  await expect
+    .poll(
+      async () =>
+        (await state(page)).local.effects["background-replace"]?.status,
+      { timeout: 30_000 },
+    )
+    .toBe("running");
+  await expect
+    .poll(async () => (await state(page)).local.cameraHold)
+    .toBeNull();
+  const raw = await detail(page, "raw");
+  const sent = await detail(page, "sent");
+  expect(sent.shelf).toBeLessThan(raw.shelf * 0.2);
   expect(sent.face).toBeGreaterThan(raw.face * 0.6);
 });
