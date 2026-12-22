@@ -54,12 +54,11 @@ export function createModuleSettings(game: FoundryGame): CoreModuleSettings {
   return Object.freeze({
     register(module: string, key: string, setting: ModuleSetting) {
       check(module, key, setting);
-      const { onChange } = setting;
+      const { storage, onChange, ...drawn } = setting;
       game.settings.register(module, key, {
-        scope: SCOPES[setting.storage],
+        ...drawn,
+        scope: SCOPES[storage],
         config: false,
-        type: setting.type,
-        default: setting.default,
         ...(onChange
           ? {
               onChange: (value: unknown) => {
@@ -68,7 +67,7 @@ export function createModuleSettings(game: FoundryGame): CoreModuleSettings {
             }
           : {}),
       });
-      storages = new Map(storages).set(`${module}.${key}`, setting.storage);
+      storages = new Map(storages).set(`${module}.${key}`, storage);
     },
     get: (module: string, key: string) => game.settings.get(module, key),
     set(module: string, key: string, value: unknown) {

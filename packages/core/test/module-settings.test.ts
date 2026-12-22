@@ -45,6 +45,30 @@ describe("a module's settings", () => {
     expect(p1.api.settings.storageOf(MODULE, "nothing")).toBeNull();
   });
 
+  it("carry the name, hint and choices they are drawn with", async () => {
+    const texts = {
+      name: "Quality",
+      hint: "Higher takes more.",
+      choices: { standard: "Standard", high: "High" },
+    };
+    const table = createTable();
+    const p1 = table.join("p1", {
+      register: (api) => {
+        api.settings.register(MODULE, "quality", {
+          storage: "device",
+          type: String,
+          default: "standard",
+          ...texts,
+        });
+      },
+    });
+    await table.settle();
+
+    expect(
+      p1.client.game.settings.settings.get(`${MODULE}.quality`),
+    ).toMatchObject({ ...texts, config: false });
+  });
+
   it("follow the player to another browser, while the device's stay behind", async () => {
     // Arrange
     const table = createTable();

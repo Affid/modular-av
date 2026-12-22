@@ -118,6 +118,10 @@ test("a GM shows a folder of backgrounds to players who can't browse files", asy
   });
   await expect(images.getByRole("radio")).toHaveCount(5);
 
+  await expect(settings.getByLabel("Background quality")).toHaveValue(
+    "standard",
+  );
+
   // Act: add the folder in Foundry's file browser.
   await (
     await videoTab(gm.page)

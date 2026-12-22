@@ -2,6 +2,7 @@ import type {
   ModuleSettings,
   Observable,
   SettingStorage,
+  SettingTexts,
   SettingType,
 } from "@modular-av/api";
 import { MODULE_ID } from "./constants.ts";
@@ -21,6 +22,7 @@ export type SettingsApi = Pick<ModuleSettings, "register" | "get" | "set">;
 export type Quality = "standard" | "high";
 const QUALITIES: readonly Quality[] = ["standard", "high"];
 const DEFAULT_STRENGTH = 0.5;
+const QUALITY_TEXT = `${MODULE_ID}.settings.quality`;
 const STRENGTH = { min: 0.1, max: 1, step: 0.05 } as const;
 
 export const SETTINGS = {
@@ -55,8 +57,10 @@ export function registerSettings(
     storage: SettingStorage,
     type: SettingType,
     value: unknown,
+    texts: SettingTexts = {},
   ): void => {
     settings.register(MODULE_ID, key, {
+      ...texts,
       storage,
       type,
       default: value,
@@ -65,7 +69,13 @@ export function registerSettings(
       },
     });
   };
-  keep(SETTINGS.quality, "device", String, "standard");
+  keep(SETTINGS.quality, "device", String, "standard", {
+    name: `${QUALITY_TEXT}.name`,
+    hint: `${QUALITY_TEXT}.hint`,
+    choices: Object.fromEntries(
+      QUALITIES.map((q) => [q, `${QUALITY_TEXT}.choices.${q}`]),
+    ),
+  });
   keep(SETTINGS.strength, "player", Number, DEFAULT_STRENGTH);
   keep(SETTINGS.image, "player", String, "");
   keep(SETTINGS.customImage, "player", String, "");

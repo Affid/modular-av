@@ -11,7 +11,16 @@ describe("the camera background's settings", () => {
     registerSettings(settings, fakeGallery());
 
     expect(settings.configs()).toMatchObject({
-      quality: { storage: "device", type: String, default: "standard" },
+      quality: {
+        storage: "device",
+        type: String,
+        default: "standard",
+        name: `${MODULE_ID}.settings.quality.name`,
+        choices: {
+          standard: `${MODULE_ID}.settings.quality.choices.standard`,
+          high: `${MODULE_ID}.settings.quality.choices.high`,
+        },
+      },
       blurStrength: { storage: "player", type: Number, default: 0.5 },
       image: { storage: "player", type: String, default: "" },
       customImage: { storage: "player", type: String, default: "" },
