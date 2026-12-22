@@ -1,5 +1,32 @@
 # @modular-av/dock
 
+## 0.17.0
+
+### Minor Changes
+
+- e5fd00a: A gallery of camera backgrounds for the GM. "Background gallery…" in the
+  voice and video settings (Video) lets a GM add folders of images, each a
+  group with a name of its own, and show or hide groups and single images,
+  the module's own included. Players pick from what is shown and need no
+  permission to browse files. An image hidden while a player uses it stays
+  until they pick another.
+
+  For module authors: a choice's options may name a `group`, which the dock
+  shows as a heading, and are read again whenever the choice's `state` tells.
+
+- 60bd947: Players can add camera backgrounds from their own computer, with no
+  permission to browse or upload files. The images stay in the player's
+  browser and are never uploaded; several can be kept, and removed again.
+  A GM can turn this off for players in the background gallery ("Players can
+  use their own images"), which covers images by address too.
+
+  For module authors: a control may have `available`, an observable that
+  hides it while false.
+
+### Patch Changes
+
+- @modular-av/kit@0.17.0
+
 ## 0.16.1
 
 ### Patch Changes

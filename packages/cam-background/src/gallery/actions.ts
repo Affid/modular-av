@@ -42,9 +42,7 @@ async function imagesOf(
   return files;
 }
 
-export function createActions(
-  deps: ActionsDeps,
-): GalleryActions & {
+export function createActions(deps: ActionsDeps): GalleryActions & {
   add(): void;
   allowOwn(allowed: boolean, refused: () => void): void;
 } {

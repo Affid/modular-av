@@ -1,5 +1,30 @@
 # @modular-av/core
 
+## 0.17.0
+
+### Minor Changes
+
+- 60bd947: Players can add camera backgrounds from their own computer, with no
+  permission to browse or upload files. The images stay in the player's
+  browser and are never uploaded; several can be kept, and removed again.
+  A GM can turn this off for players in the background gallery ("Players can
+  use their own images"), which covers images by address too.
+
+  For module authors: a control may have `available`, an observable that
+  hides it while false.
+
+### Patch Changes
+
+- e5fd00a: The camera background's quality is a choice of Standard and High in the
+  voice and video settings again, with its explanation, not a text field.
+  For module authors: a setting registered through the core may carry a
+  `name`, a `hint` and `choices` for UIs that draw it.
+- Updated dependencies [e5fd00a]
+- Updated dependencies [e5fd00a]
+- Updated dependencies [60bd947]
+  - @modular-av/api@0.17.0
+  - @modular-av/kit@0.17.0
+
 ## 0.16.1
 
 ### Patch Changes

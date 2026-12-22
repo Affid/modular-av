@@ -1,5 +1,11 @@
 # @modular-av/audio-eq
 
+## 0.17.0
+
+### Patch Changes
+
+- @modular-av/kit@0.17.0
+
 ## 0.16.1
 
 ### Patch Changes
