@@ -1,7 +1,7 @@
 import type { Rect } from "@modular-av/kit";
 
 /**
- * The visible parts of Foundry v14's own controls, which scattered tiles
+ * The visible parts of Foundry's own controls (v13 and v14), which tiles
  * keep clear of: one box for each group. The containers themselves are
  * tall and mostly empty (`#scene-navigation` and `#chat-notifications`
  * run the whole height of the window), so their items are measured. The
@@ -13,6 +13,10 @@ const PARTS: readonly string[] = [
   "#sidebar-content",
   "#scene-controls-layers > li",
   "#scene-controls-tools > li",
+  "#scene-navigation-expand",
+  // Foundry v14 only. The levels scroll in their box, so the box counts.
+  "#scene-navigation-viewed > li",
+  "#scene-navigation-levels",
   "#scene-navigation-active > li",
   "#scene-navigation-inactive > li",
   // Its names overflow its own box: everything in it counts.
