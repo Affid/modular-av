@@ -1,5 +1,19 @@
 # @modular-av/dock
 
+## 0.18.0
+
+### Minor Changes
+
+- 9d17ffa: Works on Foundry v13 too, from build 351. v14 stays the main version: a
+  later release may need it.
+
+### Patch Changes
+
+- 9d17ffa: Scattered over the screen, cameras and the voice panel keep clear of the
+  whole list of scenes: the arrow that opens it and, in Foundry v14, the
+  scene you view and its levels.
+- @modular-av/kit@0.18.0
+
 ## 0.17.0
 
 ### Minor Changes

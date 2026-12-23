@@ -1,5 +1,16 @@
 # @modular-av/audio-radio
 
+## 0.18.0
+
+### Minor Changes
+
+- 9d17ffa: Works on Foundry v13 too, from build 351. v14 stays the main version: a
+  later release may need it.
+
+### Patch Changes
+
+- @modular-av/kit@0.18.0
+
 ## 0.17.0
 
 ### Patch Changes
