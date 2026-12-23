@@ -1,6 +1,6 @@
 # Modular A/V download counts
 
-Written once a day by the Download counts workflow (`.github/workflows/stats.yml` on `main`). Last snapshot: Dec 22, 2026. Do not edit by hand: the next run replaces this file, the charts and the badges.
+Written once a day by the Download counts workflow (`.github/workflows/stats.yml` on `main`). Last snapshot: Dec 23, 2026. Do not edit by hand: the next run replaces this file, the charts and the badges.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Affid/modular-av/stats/card-dark.svg">
@@ -26,28 +26,28 @@ Written once a day by the Download counts workflow (`.github/workflows/stats.yml
 
 | Module | Group | Downloads so far | Change | Latest release |
 | --- | --- | ---: | --- | --- |
-| Core | Core | 331 | +18 since Dec 16 | 0.16.1: 105 |
-| LiveKit | Services | 230 | +11 since Dec 16 | 0.16.1: 70 |
-| P2P | Services | 164 | +8 since Dec 16 | 0.16.1: 53 |
-| Jitsi | Services | 105 | +5 since Dec 16 | 0.16.1: 27 |
-| Krisp for LiveKit Cloud | Services | 87 | +9 since Dec 16 | 0.16.1: 39 |
-| Dock | Dock | 295 | +14 since Dec 16 | 0.16.1: 94 |
-| Vines theme | Dock | 97 | +2 since Dec 16 | 0.16.1: 16 |
-| Scrolls theme | Dock | 12 | +1 since Dec 16 | 0.16.1: 8 |
-| Hides theme | Dock | 10 | 0 since Dec 16 | 0.16.1: 6 |
-| Plates theme | Dock | 10 | 0 since Dec 16 | 0.16.1: 5 |
-| Mirrors theme | Dock | 10 | +1 since Dec 16 | 0.16.1: 6 |
-| Strongbox theme | Dock | 10 | 0 since Dec 16 | 0.16.1: 6 |
-| Spaceship theme | Dock | 7 | +1 since Dec 16 | 0.16.1: 5 |
-| Noise cancellation | Sound & camera | 198 | +9 since Dec 16 | 0.16.1: 58 |
-| Camera background | Sound & camera | 181 | +9 since Dec 16 | 0.16.1: 54 |
-| Audio mixer | Sound & camera | 119 | +11 since Dec 16 | 0.16.1: 58 |
-| Echo | Sound & camera | 86 | +9 since Dec 16 | 0.16.1: 39 |
-| Reverb | Sound & camera | 86 | +9 since Dec 16 | 0.16.1: 37 |
-| Mic boost | Sound & camera | 80 | +8 since Dec 16 | 0.16.1: 39 |
-| Radio | Sound & camera | 78 | +9 since Dec 16 | 0.16.1: 41 |
-| EQ | Sound & camera | 71 | +8 since Dec 16 | 0.16.1: 36 |
-| Starter set | Starter set | 74 | +1 since Dec 16 | 0.16.1: 13 |
+| Core | Core | 356 | +43 in 7 days | 0.18.0: 14 |
+| LiveKit | Services | 250 | +31 in 7 days | 0.18.0: 12 |
+| P2P | Services | 182 | +26 in 7 days | 0.18.0: 9 |
+| Jitsi | Services | 118 | +18 in 7 days | 0.18.0: 8 |
+| Krisp for LiveKit Cloud | Services | 102 | +24 in 7 days | 0.18.0: 9 |
+| Dock | Dock | 320 | +39 in 7 days | 0.18.0: 14 |
+| Vines theme | Dock | 101 | +6 in 7 days | 0.18.0: 2 |
+| Scrolls theme | Dock | 17 | +6 in 7 days | 0.18.0: 2 |
+| Hides theme | Dock | 14 | +4 in 7 days | 0.18.0: 2 |
+| Plates theme | Dock | 14 | +4 in 7 days | 0.18.0: 2 |
+| Mirrors theme | Dock | 14 | +5 in 7 days | 0.18.0: 2 |
+| Strongbox theme | Dock | 14 | +4 in 7 days | 0.18.0: 2 |
+| Spaceship theme | Dock | 11 | +5 in 7 days | 0.18.0: 2 |
+| Noise cancellation | Sound & camera | 214 | +25 in 7 days | 0.18.0: 10 |
+| Camera background | Sound & camera | 197 | +25 in 7 days | 0.18.0: 9 |
+| Audio mixer | Sound & camera | 137 | +29 in 7 days | 0.18.0: 10 |
+| Echo | Sound & camera | 101 | +24 in 7 days | 0.18.0: 7 |
+| Reverb | Sound & camera | 101 | +24 in 7 days | 0.18.0: 8 |
+| Mic boost | Sound & camera | 94 | +22 in 7 days | 0.18.0: 8 |
+| Radio | Sound & camera | 94 | +25 in 7 days | 0.18.0: 9 |
+| EQ | Sound & camera | 83 | +20 in 7 days | 0.18.0: 7 |
+| Starter set | Starter set | 79 | +6 in 7 days | 0.18.0: 3 |
 
 ## What is counted
 
@@ -85,13 +85,17 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-audio-boost-v0.14.0 | modular-av-audio-boost.zip | 1 |
 | modular-av-audio-boost-v0.14.0 | module.json | 7 |
 | modular-av-audio-boost-v0.14.1 | modular-av-audio-boost.zip | 3 |
-| modular-av-audio-boost-v0.14.1 | module.json | 7 |
+| modular-av-audio-boost-v0.14.1 | module.json | 8 |
 | modular-av-audio-boost-v0.15.0 | modular-av-audio-boost.zip | 5 |
 | modular-av-audio-boost-v0.15.0 | module.json | 21 |
 | modular-av-audio-boost-v0.16.0 | modular-av-audio-boost.zip | 20 |
 | modular-av-audio-boost-v0.16.0 | module.json | 234 |
 | modular-av-audio-boost-v0.16.1 | modular-av-audio-boost.zip | 39 |
-| modular-av-audio-boost-v0.16.1 | module.json | 717 |
+| modular-av-audio-boost-v0.16.1 | module.json | 729 |
+| modular-av-audio-boost-v0.17.0 | modular-av-audio-boost.zip | 6 |
+| modular-av-audio-boost-v0.17.0 | module.json | 5 |
+| modular-av-audio-boost-v0.18.0 | modular-av-audio-boost.zip | 8 |
+| modular-av-audio-boost-v0.18.0 | module.json | 18 |
 | modular-av-audio-echo-v0.10.0 | modular-av-audio-echo.zip | 2 |
 | modular-av-audio-echo-v0.10.0 | module.json | 1 |
 | modular-av-audio-echo-v0.10.1 | modular-av-audio-echo.zip | 2 |
@@ -113,9 +117,13 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-audio-echo-v0.15.0 | modular-av-audio-echo.zip | 5 |
 | modular-av-audio-echo-v0.15.0 | module.json | 26 |
 | modular-av-audio-echo-v0.16.0 | modular-av-audio-echo.zip | 23 |
-| modular-av-audio-echo-v0.16.0 | module.json | 922 |
-| modular-av-audio-echo-v0.16.1 | modular-av-audio-echo.zip | 39 |
+| modular-av-audio-echo-v0.16.0 | module.json | 934 |
+| modular-av-audio-echo-v0.16.1 | modular-av-audio-echo.zip | 40 |
 | modular-av-audio-echo-v0.16.1 | module.json | 23 |
+| modular-av-audio-echo-v0.17.0 | modular-av-audio-echo.zip | 7 |
+| modular-av-audio-echo-v0.17.0 | module.json | 5 |
+| modular-av-audio-echo-v0.18.0 | modular-av-audio-echo.zip | 7 |
+| modular-av-audio-echo-v0.18.0 | module.json | 18 |
 | modular-av-audio-eq-v0.10.0 | modular-av-audio-eq.zip | 1 |
 | modular-av-audio-eq-v0.10.0 | module.json | 1 |
 | modular-av-audio-eq-v0.10.1 | modular-av-audio-eq.zip | 2 |
@@ -133,13 +141,17 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-audio-eq-v0.14.0 | modular-av-audio-eq.zip | 1 |
 | modular-av-audio-eq-v0.14.0 | module.json | 7 |
 | modular-av-audio-eq-v0.14.1 | modular-av-audio-eq.zip | 1 |
-| modular-av-audio-eq-v0.14.1 | module.json | 7 |
+| modular-av-audio-eq-v0.14.1 | module.json | 8 |
 | modular-av-audio-eq-v0.15.0 | modular-av-audio-eq.zip | 3 |
 | modular-av-audio-eq-v0.15.0 | module.json | 22 |
 | modular-av-audio-eq-v0.16.0 | modular-av-audio-eq.zip | 19 |
 | modular-av-audio-eq-v0.16.0 | module.json | 235 |
 | modular-av-audio-eq-v0.16.1 | modular-av-audio-eq.zip | 36 |
-| modular-av-audio-eq-v0.16.1 | module.json | 713 |
+| modular-av-audio-eq-v0.16.1 | module.json | 725 |
+| modular-av-audio-eq-v0.17.0 | modular-av-audio-eq.zip | 5 |
+| modular-av-audio-eq-v0.17.0 | module.json | 5 |
+| modular-av-audio-eq-v0.18.0 | modular-av-audio-eq.zip | 7 |
+| modular-av-audio-eq-v0.18.0 | module.json | 18 |
 | modular-av-audio-mixer-v0.10.0 | modular-av-audio-mixer.zip | 2 |
 | modular-av-audio-mixer-v0.10.0 | module.json | 1 |
 | modular-av-audio-mixer-v0.10.1 | modular-av-audio-mixer.zip | 3 |
@@ -162,8 +174,12 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-audio-mixer-v0.15.0 | module.json | 39 |
 | modular-av-audio-mixer-v0.16.0 | modular-av-audio-mixer.zip | 26 |
 | modular-av-audio-mixer-v0.16.0 | module.json | 231 |
-| modular-av-audio-mixer-v0.16.1 | modular-av-audio-mixer.zip | 58 |
-| modular-av-audio-mixer-v0.16.1 | module.json | 707 |
+| modular-av-audio-mixer-v0.16.1 | modular-av-audio-mixer.zip | 59 |
+| modular-av-audio-mixer-v0.16.1 | module.json | 719 |
+| modular-av-audio-mixer-v0.17.0 | modular-av-audio-mixer.zip | 7 |
+| modular-av-audio-mixer-v0.17.0 | module.json | 5 |
+| modular-av-audio-mixer-v0.18.0 | modular-av-audio-mixer.zip | 10 |
+| modular-av-audio-mixer-v0.18.0 | module.json | 18 |
 | modular-av-audio-radio-v0.11.0 | modular-av-audio-radio.zip | 3 |
 | modular-av-audio-radio-v0.11.0 | module.json | 1 |
 | modular-av-audio-radio-v0.12.0 | modular-av-audio-radio.zip | 3 |
@@ -183,7 +199,11 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-audio-radio-v0.16.0 | modular-av-audio-radio.zip | 18 |
 | modular-av-audio-radio-v0.16.0 | module.json | 234 |
 | modular-av-audio-radio-v0.16.1 | modular-av-audio-radio.zip | 41 |
-| modular-av-audio-radio-v0.16.1 | module.json | 711 |
+| modular-av-audio-radio-v0.16.1 | module.json | 723 |
+| modular-av-audio-radio-v0.17.0 | modular-av-audio-radio.zip | 7 |
+| modular-av-audio-radio-v0.17.0 | module.json | 5 |
+| modular-av-audio-radio-v0.18.0 | modular-av-audio-radio.zip | 9 |
+| modular-av-audio-radio-v0.18.0 | module.json | 18 |
 | modular-av-audio-reverb-v0.10.0 | modular-av-audio-reverb.zip | 2 |
 | modular-av-audio-reverb-v0.10.0 | module.json | 1 |
 | modular-av-audio-reverb-v0.10.1 | modular-av-audio-reverb.zip | 3 |
@@ -207,7 +227,11 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-audio-reverb-v0.16.0 | modular-av-audio-reverb.zip | 22 |
 | modular-av-audio-reverb-v0.16.0 | module.json | 234 |
 | modular-av-audio-reverb-v0.16.1 | modular-av-audio-reverb.zip | 37 |
-| modular-av-audio-reverb-v0.16.1 | module.json | 718 |
+| modular-av-audio-reverb-v0.16.1 | module.json | 730 |
+| modular-av-audio-reverb-v0.17.0 | modular-av-audio-reverb.zip | 7 |
+| modular-av-audio-reverb-v0.17.0 | module.json | 5 |
+| modular-av-audio-reverb-v0.18.0 | modular-av-audio-reverb.zip | 8 |
+| modular-av-audio-reverb-v0.18.0 | module.json | 18 |
 | modular-av-cam-background-v0.1.0 | modular-av-cam-background.zip | 2 |
 | modular-av-cam-background-v0.1.0 | module.json | 1 |
 | modular-av-cam-background-v0.10.0 | modular-av-cam-background.zip | 3 |
@@ -232,8 +256,12 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-cam-background-v0.15.0 | module.json | 40 |
 | modular-av-cam-background-v0.16.0 | modular-av-cam-background.zip | 26 |
 | modular-av-cam-background-v0.16.0 | module.json | 234 |
-| modular-av-cam-background-v0.16.1 | modular-av-cam-background.zip | 54 |
-| modular-av-cam-background-v0.16.1 | module.json | 723 |
+| modular-av-cam-background-v0.16.1 | modular-av-cam-background.zip | 55 |
+| modular-av-cam-background-v0.16.1 | module.json | 735 |
+| modular-av-cam-background-v0.17.0 | modular-av-cam-background.zip | 6 |
+| modular-av-cam-background-v0.17.0 | module.json | 5 |
+| modular-av-cam-background-v0.18.0 | modular-av-cam-background.zip | 9 |
+| modular-av-cam-background-v0.18.0 | module.json | 19 |
 | modular-av-cam-background-v0.2.0 | modular-av-cam-background.zip | 2 |
 | modular-av-cam-background-v0.2.0 | module.json | 1 |
 | modular-av-cam-background-v0.3.0 | modular-av-cam-background.zip | 3 |
@@ -262,26 +290,50 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-dock-hides-v0.16.0 | module.json | 1 |
 | modular-av-dock-hides-v0.16.1 | modular-av-dock-hides.zip | 6 |
 | modular-av-dock-hides-v0.16.1 | module.json | 1 |
+| modular-av-dock-hides-v0.17.0 | modular-av-dock-hides.zip | 2 |
+| modular-av-dock-hides-v0.17.0 | module.json | 1 |
+| modular-av-dock-hides-v0.18.0 | modular-av-dock-hides.zip | 2 |
+| modular-av-dock-hides-v0.18.0 | module.json | 1 |
 | modular-av-dock-mirrors-v0.16.0 | modular-av-dock-mirrors.zip | 4 |
 | modular-av-dock-mirrors-v0.16.0 | module.json | 1 |
 | modular-av-dock-mirrors-v0.16.1 | modular-av-dock-mirrors.zip | 6 |
 | modular-av-dock-mirrors-v0.16.1 | module.json | 1 |
+| modular-av-dock-mirrors-v0.17.0 | modular-av-dock-mirrors.zip | 2 |
+| modular-av-dock-mirrors-v0.17.0 | module.json | 1 |
+| modular-av-dock-mirrors-v0.18.0 | modular-av-dock-mirrors.zip | 2 |
+| modular-av-dock-mirrors-v0.18.0 | module.json | 1 |
 | modular-av-dock-plates-v0.16.0 | modular-av-dock-plates.zip | 5 |
 | modular-av-dock-plates-v0.16.0 | module.json | 1 |
 | modular-av-dock-plates-v0.16.1 | modular-av-dock-plates.zip | 5 |
 | modular-av-dock-plates-v0.16.1 | module.json | 1 |
+| modular-av-dock-plates-v0.17.0 | modular-av-dock-plates.zip | 2 |
+| modular-av-dock-plates-v0.17.0 | module.json | 1 |
+| modular-av-dock-plates-v0.18.0 | modular-av-dock-plates.zip | 2 |
+| modular-av-dock-plates-v0.18.0 | module.json | 1 |
 | modular-av-dock-scrolls-v0.16.0 | modular-av-dock-scrolls.zip | 4 |
 | modular-av-dock-scrolls-v0.16.0 | module.json | 1 |
 | modular-av-dock-scrolls-v0.16.1 | modular-av-dock-scrolls.zip | 8 |
 | modular-av-dock-scrolls-v0.16.1 | module.json | 1 |
+| modular-av-dock-scrolls-v0.17.0 | modular-av-dock-scrolls.zip | 3 |
+| modular-av-dock-scrolls-v0.17.0 | module.json | 2 |
+| modular-av-dock-scrolls-v0.18.0 | modular-av-dock-scrolls.zip | 2 |
+| modular-av-dock-scrolls-v0.18.0 | module.json | 1 |
 | modular-av-dock-spaceship-v0.16.0 | modular-av-dock-spaceship.zip | 2 |
 | modular-av-dock-spaceship-v0.16.0 | module.json | 1 |
 | modular-av-dock-spaceship-v0.16.1 | modular-av-dock-spaceship.zip | 5 |
 | modular-av-dock-spaceship-v0.16.1 | module.json | 1 |
+| modular-av-dock-spaceship-v0.17.0 | modular-av-dock-spaceship.zip | 2 |
+| modular-av-dock-spaceship-v0.17.0 | module.json | 1 |
+| modular-av-dock-spaceship-v0.18.0 | modular-av-dock-spaceship.zip | 2 |
+| modular-av-dock-spaceship-v0.18.0 | module.json | 1 |
 | modular-av-dock-strongbox-v0.16.0 | modular-av-dock-strongbox.zip | 4 |
 | modular-av-dock-strongbox-v0.16.0 | module.json | 1 |
 | modular-av-dock-strongbox-v0.16.1 | modular-av-dock-strongbox.zip | 6 |
 | modular-av-dock-strongbox-v0.16.1 | module.json | 2 |
+| modular-av-dock-strongbox-v0.17.0 | modular-av-dock-strongbox.zip | 2 |
+| modular-av-dock-strongbox-v0.17.0 | module.json | 1 |
+| modular-av-dock-strongbox-v0.18.0 | modular-av-dock-strongbox.zip | 2 |
+| modular-av-dock-strongbox-v0.18.0 | module.json | 1 |
 | modular-av-dock-v0.1.0 | modular-av-dock.zip | 2 |
 | modular-av-dock-v0.1.0 | module.json | 1 |
 | modular-av-dock-v0.10.0 | modular-av-dock.zip | 3 |
@@ -306,8 +358,12 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-dock-v0.15.0 | module.json | 41 |
 | modular-av-dock-v0.16.0 | modular-av-dock.zip | 44 |
 | modular-av-dock-v0.16.0 | module.json | 231 |
-| modular-av-dock-v0.16.1 | modular-av-dock.zip | 94 |
-| modular-av-dock-v0.16.1 | module.json | 711 |
+| modular-av-dock-v0.16.1 | modular-av-dock.zip | 96 |
+| modular-av-dock-v0.16.1 | module.json | 723 |
+| modular-av-dock-v0.17.0 | modular-av-dock.zip | 9 |
+| modular-av-dock-v0.17.0 | module.json | 5 |
+| modular-av-dock-v0.18.0 | modular-av-dock.zip | 14 |
+| modular-av-dock-v0.18.0 | module.json | 17 |
 | modular-av-dock-v0.2.0 | modular-av-dock.zip | 2 |
 | modular-av-dock-v0.2.0 | module.json | 1 |
 | modular-av-dock-v0.3.0 | modular-av-dock.zip | 3 |
@@ -356,6 +412,10 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-dock-vines-v0.16.0 | module.json | 1 |
 | modular-av-dock-vines-v0.16.1 | modular-av-dock-vines.zip | 16 |
 | modular-av-dock-vines-v0.16.1 | module.json | 1 |
+| modular-av-dock-vines-v0.17.0 | modular-av-dock-vines.zip | 2 |
+| modular-av-dock-vines-v0.17.0 | module.json | 1 |
+| modular-av-dock-vines-v0.18.0 | modular-av-dock-vines.zip | 2 |
+| modular-av-dock-vines-v0.18.0 | module.json | 1 |
 | modular-av-dock-vines-v0.3.0 | modular-av-dock-vines.zip | 3 |
 | modular-av-dock-vines-v0.3.0 | module.json | 1 |
 | modular-av-dock-vines-v0.3.1 | modular-av-dock-vines.zip | 2 |
@@ -401,7 +461,11 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-jitsi-v0.16.0 | modular-av-jitsi.zip | 15 |
 | modular-av-jitsi-v0.16.0 | module.json | 229 |
 | modular-av-jitsi-v0.16.1 | modular-av-jitsi.zip | 27 |
-| modular-av-jitsi-v0.16.1 | module.json | 704 |
+| modular-av-jitsi-v0.16.1 | module.json | 716 |
+| modular-av-jitsi-v0.17.0 | modular-av-jitsi.zip | 5 |
+| modular-av-jitsi-v0.17.0 | module.json | 5 |
+| modular-av-jitsi-v0.18.0 | modular-av-jitsi.zip | 8 |
+| modular-av-jitsi-v0.18.0 | module.json | 18 |
 | modular-av-jitsi-v0.2.0 | modular-av-jitsi.zip | 3 |
 | modular-av-jitsi-v0.2.0 | module.json | 2 |
 | modular-av-jitsi-v0.3.0 | modular-av-jitsi.zip | 3 |
@@ -438,8 +502,12 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-livekit-krisp-v0.15.0 | module.json | 39 |
 | modular-av-livekit-krisp-v0.16.0 | modular-av-livekit-krisp.zip | 15 |
 | modular-av-livekit-krisp-v0.16.0 | module.json | 230 |
-| modular-av-livekit-krisp-v0.16.1 | modular-av-livekit-krisp.zip | 39 |
-| modular-av-livekit-krisp-v0.16.1 | module.json | 709 |
+| modular-av-livekit-krisp-v0.16.1 | modular-av-livekit-krisp.zip | 40 |
+| modular-av-livekit-krisp-v0.16.1 | module.json | 721 |
+| modular-av-livekit-krisp-v0.17.0 | modular-av-livekit-krisp.zip | 5 |
+| modular-av-livekit-krisp-v0.17.0 | module.json | 5 |
+| modular-av-livekit-krisp-v0.18.0 | modular-av-livekit-krisp.zip | 9 |
+| modular-av-livekit-krisp-v0.18.0 | module.json | 20 |
 | modular-av-livekit-v0.1.0 | modular-av-livekit.zip | 2 |
 | modular-av-livekit-v0.1.0 | module.json | 1 |
 | modular-av-livekit-v0.10.0 | modular-av-livekit.zip | 3 |
@@ -464,8 +532,12 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-livekit-v0.15.0 | module.json | 39 |
 | modular-av-livekit-v0.16.0 | modular-av-livekit.zip | 31 |
 | modular-av-livekit-v0.16.0 | module.json | 233 |
-| modular-av-livekit-v0.16.1 | modular-av-livekit.zip | 70 |
-| modular-av-livekit-v0.16.1 | module.json | 730 |
+| modular-av-livekit-v0.16.1 | modular-av-livekit.zip | 72 |
+| modular-av-livekit-v0.16.1 | module.json | 743 |
+| modular-av-livekit-v0.17.0 | modular-av-livekit.zip | 6 |
+| modular-av-livekit-v0.17.0 | module.json | 5 |
+| modular-av-livekit-v0.18.0 | modular-av-livekit.zip | 12 |
+| modular-av-livekit-v0.18.0 | module.json | 19 |
 | modular-av-livekit-v0.2.0 | modular-av-livekit.zip | 3 |
 | modular-av-livekit-v0.2.0 | module.json | 2 |
 | modular-av-livekit-v0.3.0 | modular-av-livekit.zip | 4 |
@@ -515,7 +587,11 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-mic-denoise-v0.16.0 | modular-av-mic-denoise.zip | 29 |
 | modular-av-mic-denoise-v0.16.0 | module.json | 234 |
 | modular-av-mic-denoise-v0.16.1 | modular-av-mic-denoise.zip | 58 |
-| modular-av-mic-denoise-v0.16.1 | module.json | 720 |
+| modular-av-mic-denoise-v0.16.1 | module.json | 732 |
+| modular-av-mic-denoise-v0.17.0 | modular-av-mic-denoise.zip | 6 |
+| modular-av-mic-denoise-v0.17.0 | module.json | 5 |
+| modular-av-mic-denoise-v0.18.0 | modular-av-mic-denoise.zip | 10 |
+| modular-av-mic-denoise-v0.18.0 | module.json | 20 |
 | modular-av-mic-denoise-v0.2.0 | modular-av-mic-denoise.zip | 3 |
 | modular-av-mic-denoise-v0.2.0 | module.json | 2 |
 | modular-av-mic-denoise-v0.3.0 | modular-av-mic-denoise.zip | 4 |
@@ -565,7 +641,11 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-p2p-v0.16.0 | modular-av-p2p.zip | 24 |
 | modular-av-p2p-v0.16.0 | module.json | 231 |
 | modular-av-p2p-v0.16.1 | modular-av-p2p.zip | 53 |
-| modular-av-p2p-v0.16.1 | module.json | 711 |
+| modular-av-p2p-v0.16.1 | module.json | 723 |
+| modular-av-p2p-v0.17.0 | modular-av-p2p.zip | 9 |
+| modular-av-p2p-v0.17.0 | module.json | 5 |
+| modular-av-p2p-v0.18.0 | modular-av-p2p.zip | 9 |
+| modular-av-p2p-v0.18.0 | module.json | 18 |
 | modular-av-p2p-v0.2.0 | modular-av-p2p.zip | 4 |
 | modular-av-p2p-v0.2.0 | module.json | 3 |
 | modular-av-p2p-v0.3.0 | modular-av-p2p.zip | 3 |
@@ -614,6 +694,10 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-starter-set-v0.16.0 | module.json | 1 |
 | modular-av-starter-set-v0.16.1 | modular-av-starter-set.zip | 13 |
 | modular-av-starter-set-v0.16.1 | module.json | 3 |
+| modular-av-starter-set-v0.17.0 | modular-av-starter-set.zip | 2 |
+| modular-av-starter-set-v0.17.0 | module.json | 2 |
+| modular-av-starter-set-v0.18.0 | modular-av-starter-set.zip | 3 |
+| modular-av-starter-set-v0.18.0 | module.json | 1 |
 | modular-av-starter-set-v0.9.0 | modular-av-starter-set.zip | 4 |
 | modular-av-starter-set-v0.9.0 | module.json | 2 |
 | modular-av-starter-set-v0.9.1 | modular-av-starter-set.zip | 9 |
@@ -642,8 +726,12 @@ Each module's count is the downloads of its zip over all its releases: Foundry i
 | modular-av-v0.15.0 | module.json | 39 |
 | modular-av-v0.16.0 | modular-av.zip | 44 |
 | modular-av-v0.16.0 | module.json | 235 |
-| modular-av-v0.16.1 | modular-av.zip | 105 |
-| modular-av-v0.16.1 | module.json | 729 |
+| modular-av-v0.16.1 | modular-av.zip | 107 |
+| modular-av-v0.16.1 | module.json | 742 |
+| modular-av-v0.17.0 | modular-av.zip | 9 |
+| modular-av-v0.17.0 | module.json | 5 |
+| modular-av-v0.18.0 | modular-av.zip | 14 |
+| modular-av-v0.18.0 | module.json | 17 |
 | modular-av-v0.2.0 | modular-av.zip | 3 |
 | modular-av-v0.2.0 | module.json | 2 |
 | modular-av-v0.3.0 | modular-av.zip | 4 |
