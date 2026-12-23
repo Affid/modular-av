@@ -1,6 +1,7 @@
 // Milestone 9 end to end: the dock's scattered layout among Foundry's own
 // controls, a GM's layout for a scene, and themes (modular-av-dock-vines).
 import { expect, type Page, test } from "@playwright/test";
+import { showCanvas } from "../../scripts/foundry/map-scene.ts";
 import {
   configureWorld,
   expectStatus,
@@ -68,6 +69,11 @@ async function controls(page: Page): Promise<Record<string, Box>> {
     "#sidebar-tabs menu > li",
     "#sidebar-content",
     "#scene-controls-layers > li",
+    "#scene-navigation-expand",
+    "#scene-navigation-active > li",
+    // Foundry v14 only: the viewed scene and its levels.
+    "#scene-navigation-viewed > li",
+    "#scene-navigation-levels",
     "#players li",
     "#hotbar",
   ];
@@ -162,6 +168,68 @@ test("scattered tiles stay clear of Foundry's controls and follow the sidebar", 
   await expect
     .poll(async () => Math.round((await tile.boundingBox())?.x ?? 0))
     .toBe(Math.round(beside?.x ?? 0));
+});
+
+test("a scattered tile leaves Foundry's list of scenes free", async ({
+  browser,
+}) => {
+  // The canvas is slow to draw without a GPU.
+  test.slow();
+  const gm = track(await openGm(browser));
+  const self = await gm.run((_api, game) => game.userId, null);
+  // One scene viewed, with levels where Foundry has them (v14), and one
+  // closed away, which is what the list's arrow is for.
+  const scenes = await gm.run(async () => {
+    const { Scene } = globalThis as unknown as {
+      Scene: {
+        create(data: object): Promise<{ id: string }>;
+      };
+    };
+    const inn = await Scene.create({
+      name: "MAV inn",
+      active: true,
+      navigation: true,
+      levels: [{ name: "Cellar" }, { name: "Taproom" }],
+    });
+    const road = await Scene.create({ name: "MAV road", navigation: true });
+    return [inn.id, road.id];
+  }, null);
+
+  try {
+    // Foundry views no scene without its canvas.
+    await showCanvas(gm);
+    await gm.run(async (_api, game, id) => {
+      await game.settings.set("modular-av-dock", "scatteredLayouts", {
+        own: {
+          tiles: { [id]: { anchor: "top-left", dx: 8, dy: 8, width: 240 } },
+          panel: null,
+        },
+        scenes: {},
+      });
+    }, self);
+    await scatter(gm.page);
+
+    await expect(gm.page.locator("#scene-navigation-expand")).toBeVisible();
+    const parts = Object.keys(await controls(gm.page)).join(" ");
+    expect(parts).toContain("#scene-navigation-expand");
+    const v14 = await gm.page.evaluate(
+      () =>
+        (globalThis as unknown as { game: { release: { generation: number } } })
+          .game.release.generation >= 14,
+    );
+    if (v14) {
+      expect(parts).toContain("#scene-navigation-viewed");
+      expect(parts).toContain("#scene-navigation-levels");
+    }
+    await expectClearOfFoundry(gm.page);
+  } finally {
+    await gm.run(async (_api, _game, ids) => {
+      const { Scene } = globalThis as unknown as {
+        Scene: { deleteDocuments(ids: string[]): Promise<unknown> };
+      };
+      await Scene.deleteDocuments(ids);
+    }, scenes);
+  }
 });
 
 test("a player who left it scattered gets it back after a reload", async ({

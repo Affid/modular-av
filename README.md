@@ -1,10 +1,11 @@
 # Modular A/V
 
-Voice and video for Foundry VTT (v14+), built from modules you pick: a
-core, the service your table talks through, the look of the camera dock,
-and effects for your microphone and camera. It reconnects by itself,
-never shows a state it isn't in (a mute that isn't applied, a blur that
-isn't running), and keeps your server's secret away from players.
+Voice and video for Foundry VTT (v14, and v13 from build 351), built from
+modules you pick: a core, the service your table talks through, the look
+of the camera dock, and effects for your microphone and camera. It
+reconnects by itself, never shows a state it isn't in (a mute that isn't
+applied, a blur that isn't running), and keeps your server's secret away
+from players.
 
 <a href="https://github.com/Affid/modular-av/tree/stats">
 <picture>
@@ -102,6 +103,12 @@ https://raw.githubusercontent.com/Affid/modular-av/manifests/<id>/module.json
 | Effect  | [`modular-av-audio-boost`](packages/audio-boost/README.md)       | Raises a quiet microphone and evens out its peaks                         |
 | Mixer   | [`modular-av-audio-mixer`](packages/audio-mixer/README.md)       | A window for your voice's effects: order, levels, presets, a GM's view    |
 | Set     | [`modular-av-starter-set`](packages/starter-set/README.md)       | No code: one install for the usual setup                                  |
+
+## Foundry versions
+
+Foundry v14 is the main version. v13 (build 351) is supported as long as
+that stays easy: a later release may need v14, and v13 worlds then keep
+the last one that runs there.
 
 ## Browsers
 

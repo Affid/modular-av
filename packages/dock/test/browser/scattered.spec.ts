@@ -113,6 +113,55 @@ test("scatters the tiles to free corners, clear of Foundry's controls", async ({
   );
 });
 
+/**
+ * Foundry's list of scenes in the top left corner, each part a fixed box
+ * with its id: v14's viewed scene and its levels (v13 has neither), and
+ * the arrow that opens the rest.
+ */
+const SCENES: Readonly<Record<string, Box>> = {
+  "scene-navigation-viewed": { x: 100, y: 16, width: 170, height: 32 },
+  "scene-navigation-levels": { x: 100, y: 56, width: 170, height: 120 },
+  "scene-navigation-expand": { x: 200, y: 20, width: 24, height: 24 },
+};
+
+for (const [id, box] of Object.entries(SCENES))
+  test(`keeps clear of #${id} in Foundry's scene list`, async ({ page }) => {
+    await scattered(page);
+    // Without it, the local player's tile takes that corner.
+    expect(
+      overlaps(await boxOf(page.locator(".mav-dock-tile").first()), box),
+    ).toBe(true);
+
+    await page.evaluate(
+      ([id, box]) => {
+        const nav = document.createElement("nav");
+        nav.id = "scene-navigation";
+        const part = document.createElement("menu");
+        part.id = id;
+        part.append(document.createElement("li"));
+        for (const el of [part, part.firstElementChild as HTMLElement])
+          Object.assign(el.style, {
+            position: "fixed",
+            margin: "0",
+            left: `${String(box.x)}px`,
+            top: `${String(box.y)}px`,
+            width: `${String(box.width)}px`,
+            height: `${String(box.height)}px`,
+          });
+        nav.append(part);
+        document.body.append(nav);
+      },
+      [id, box] as const,
+    );
+    // The list came after the dock: placed again as the window changes.
+    await page.setViewportSize({ width: 1270, height: 720 });
+
+    for (const target of await page.locator(".mav-dock-tile").all())
+      await expect
+        .poll(async () => overlaps(await boxOf(target), box))
+        .toBe(false);
+  });
+
 test("follows the sidebar when it collapses and opens", async ({ page }) => {
   await scattered(page);
   const pushed = await boxOf(tile(page, "p1"));

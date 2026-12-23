@@ -33,14 +33,17 @@ export async function createScene(gm: Player, map: string): Promise<MapScene> {
   copyFileSync(map, file);
   const id = await gm.page.evaluate(async (src) => {
     const g = globalThis as unknown as {
+      game: { release: { generation: number } };
       Scene: { create(data: object): Promise<{ id: string }> };
     };
     const scene = await g.Scene.create({
       name: "The cavern",
       active: true,
       navigation: false,
-      // Foundry v14 keeps a scene's picture on its levels.
-      levels: [{ name: "Ground", background: { src } }],
+      // Foundry v14 keeps a scene's picture on its levels, v13 on itself.
+      ...(g.game.release.generation >= 14
+        ? { levels: [{ name: "Ground", background: { src } }] }
+        : { background: { src } }),
       width: 2000,
       height: 2000,
       padding: 0,

@@ -94,8 +94,9 @@ Looked into when someone reports a problem, or when there is time:
   failed twice inside `pnpm verify`, with level 0 at the listener, and
   never in over 300 runs alone or under load. The cause is unknown.
 - **The scattered layout and themes are tested in Chromium only.**
-- **Only Foundry v14's controls are measured** for the scattered layout,
-  by their v14 ids and structure.
+- **Foundry's controls are measured by id** for the scattered layout, by
+  the ids and structure of v13 and v14: a new Foundry version may move
+  them.
 
 ### Browsers other than Chromium
 

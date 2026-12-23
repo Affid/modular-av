@@ -130,6 +130,14 @@ export async function installPackage(
   );
 }
 
+/** Foundry's major version, such as 14. */
+async function generation(api: APIRequestContext): Promise<number> {
+  const status = (await (await api.get("/api/status")).json()) as {
+    readonly version?: string;
+  };
+  return Number.parseInt(status.version ?? "", 10);
+}
+
 export async function createWorld(
   api: APIRequestContext,
   world: {
@@ -139,10 +147,11 @@ export async function createWorld(
   },
   worldFile: string,
 ): Promise<void> {
+  const path = (await generation(api)) < 14 ? "/setup" : "/create";
   // A system that just installed is registered a moment after its files land.
   await waitFor(`system ${world.system} to be registered`, 60_000, async () => {
     try {
-      await post(api, "/create", { action: "createWorld", ...world });
+      await post(api, path, { action: "createWorld", ...world });
       return true;
     } catch (error: unknown) {
       if (
