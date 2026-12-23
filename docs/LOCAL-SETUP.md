@@ -71,6 +71,18 @@ LiveKit: server URL `ws://127.0.0.1:7880`, and on each GM's browser the API
 key `devkey` and secret `secret`. Players never see the key or secret: a
 GM's browser signs their tokens, so a GM must be online for players to join.
 
+### After an interrupted run
+
+A test run that is interrupted leaves its containers behind. Remove them
+before the next run; don't only stop them, since stopped Jitsi containers
+that start again may answer "service-unavailable" at first. `docker ps -a`
+lists what is left. For Jitsi:
+
+```bash
+docker compose -f scripts/services/jitsi/compose.yml down
+docker compose -f scripts/services/jitsi-open/compose.yml down
+```
+
 ## LiveKit Cloud
 
 `pnpm test:services:cloud` and `pnpm test:foundry:cloud` run the same

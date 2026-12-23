@@ -50,6 +50,13 @@ Looked into when someone reports a problem, or when there is time:
 - **The dock's themes on foundryvtt.com.** Every other module is listed;
   the seven themes aren't submitted yet. The starter set stays on GitHub.
 
+## Ideas for later
+
+- **Camera backgrounds set by the GM**, for one player, a few or the whole
+  party, if the player agrees to it (issue #53).
+- **New default backgrounds** that suit tabletop games better. Where the
+  art comes from is open.
+
 ## Open items
 
 ### The core
@@ -117,6 +124,12 @@ Looked into when someone reports a problem, or when there is time:
 - **Picture-in-Picture per tile** isn't built; the window always on top
   is Chrome and Edge only.
 
+### LiveKit
+
+- **Some players briefly lost audio** in a session of four and got it back
+  by reconnecting (issue #53). The cause is unknown; details are asked for
+  in the issue.
+
 ### P2P
 
 - **`maxQuality` is ignored.**
@@ -168,6 +181,9 @@ Looked into when someone reports a problem, or when there is time:
 - **The raw camera can go out for a moment as an effect is turned on**:
   the first 20 ms sample in 1 of 40 runs of the fails-closed contract
   test. Left as it is for now.
+- **A jump in the two-hour memory soak**: on 0.17.0, the very last sample
+  with a replaced background was about 70 MB higher. Seen once and not
+  explained; the run passed. Compare at the next long run.
 - **A gallery folder on S3** and **adding an image from a detached
   settings window** aren't tried in a browser.
 - **A player's own images can't be removed while the GM's rule is off**,
