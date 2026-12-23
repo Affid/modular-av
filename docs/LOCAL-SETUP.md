@@ -32,6 +32,22 @@ Users, all without passwords: `Gamemaster`, `Gamemaster2` (to test the token
 relay with either GM), `Player1`-`Player3` (Trusted: may broadcast) and
 `Player4` (Player: may not broadcast, by Foundry's default permissions).
 
+### Foundry v13
+
+The modules run on v13 too (build 351). Give it an app and a data folder
+of its own, and a port; the environment wins over `.env.local`:
+
+```bash
+export FOUNDRY_APP_DIR=~/foundry/vtt-13 FOUNDRY_PORT=30013 \
+  FOUNDRY_DATA_DIR=~/foundry/data-13-modular-av
+```
+
+v13 needs Node 20 or 22 (`pnpm foundry:start` runs the `node` on the
+path), while the scripts and tests need the repository's own. In a second
+terminal with the same variables, `pnpm foundry:link`, `foundry:setup`,
+`foundry:check` and `test:foundry` then work as for v14. Run one Foundry
+at a time: a licence covers one.
+
 ## LiveKit in Docker
 
 Both `pnpm test:services` and `pnpm test:foundry` start

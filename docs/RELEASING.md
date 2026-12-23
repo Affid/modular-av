@@ -38,7 +38,8 @@ by `publish` until the hold is removed.
 1. Record changes as you go: `pnpm changeset`.
 2. Bump versions and write changelogs: `pnpm version:packages`, then commit.
 3. Check everything: `pnpm verify`, `pnpm test:services`,
-   `pnpm test:foundry` and `pnpm foundry:check`; for a release that
+   `pnpm test:foundry` and `pnpm foundry:check`, on Foundry v14 and on
+   v13 ([LOCAL-SETUP.md](LOCAL-SETUP.md), "Foundry v13"); for a release that
    changes the camera background, its two-hour memory soak too
    (`MAV_SOAK_MINUTES=120 pnpm bench:camera camera-soak`).
 4. `pnpm release:pending` lists the modules whose version has no tag yet,
