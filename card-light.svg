@@ -2,30 +2,30 @@
 <title>Modular A/V downloads</title>
 <rect x="0.5" y="0.5" width="799" height="177" rx="6" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="24" y="34" font-size="14" fill="#1f2328" font-weight="600">Modular A/V downloads</text>
-<text x="776" y="34" font-size="12" fill="#6e7781" text-anchor="end">Updated Dec 24, 2026</text>
+<text x="776" y="34" font-size="12" fill="#6e7781" text-anchor="end">Updated Dec 25, 2026</text>
 <line x1="24" x2="38" y1="64" y2="64" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
 <text x="44" y="68" font-size="12" fill="#59636e">Core</text>
-<text x="24" y="106" font-size="30" fill="#1f2328" font-weight="600">366</text>
-<text x="24" y="128" font-size="12" fill="#1a7f37">+48 in 7 days</text>
-<path d="M92 108 L95.2 107.5 L98.5 106.2 L101.7 105.9 L104.9 105.4 L108.1 105.1 L111.4 102.9 L114.6 101.5 L117.8 99.4 L124.3 98.9 L127.5 98.4 L130.7 97.6 L133.9 97.2 L137.2 96.4 L140.4 95.6 L143.6 95.1 L146.8 94.6 L150.1 94.6 L153.3 93.6 L156.5 92.2 L159.7 91.3 L166.2 90.5 L169.4 89.7 L172.6 89.3 L175.9 88.4 L179.1 87.7 L182.3 87.6 L185.5 87.6 L188.8 83.6 L192 82" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="24" y="106" font-size="30" fill="#1f2328" font-weight="600">372</text>
+<text x="24" y="128" font-size="12" fill="#1a7f37">+52 in 7 days</text>
+<path d="M92 108 L95.2 106.7 L98.5 106.4 L101.7 106 L104.9 105.7 L108.1 103.5 L111.4 102 L114.6 100 L121 99.5 L124.3 99.1 L127.5 98.3 L130.7 97.8 L133.9 97 L137.2 96.3 L140.4 95.8 L143.6 95.3 L146.8 95.3 L150.1 94.4 L153.3 93 L156.5 92 L163 91.2 L166.2 90.5 L169.4 90.1 L172.6 89.2 L175.9 88.6 L179.1 88.4 L182.3 88.4 L185.5 84.5 L188.8 82.9 L192 82" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="192" cy="82" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
 <line x1="216" x2="230" y1="64" y2="64" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
 <text x="236" y="68" font-size="12" fill="#59636e">Services</text>
-<text x="216" y="106" font-size="30" fill="#1f2328" font-weight="600">669</text>
-<text x="216" y="128" font-size="12" fill="#1a7f37">+107 in 7 days</text>
-<path d="M284 108 L287.2 107.3 L290.5 106.1 L293.7 105.8 L296.9 105.3 L300.1 104.9 L303.4 102 L306.6 100.8 L309.8 99.1 L316.3 98.8 L319.5 98.4 L322.7 97.9 L325.9 97.4 L329.2 96.8 L332.4 96.2 L335.6 95.8 L338.8 95.5 L342.1 95.3 L345.3 94.4 L348.5 93.4 L351.7 92.6 L358.2 91.5 L361.4 90.8 L364.6 90.4 L367.9 90 L371.1 89.1 L374.3 88.9 L377.5 88.8 L380.8 83.4 L384 82" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="216" y="106" font-size="30" fill="#1f2328" font-weight="600">680</text>
+<text x="216" y="128" font-size="12" fill="#1a7f37">+114 in 7 days</text>
+<path d="M284 108 L287.2 106.8 L290.5 106.5 L293.7 106 L296.9 105.6 L300.1 102.7 L303.4 101.5 L306.6 99.9 L313 99.6 L316.3 99.1 L319.5 98.7 L322.7 98.2 L325.9 97.6 L329.2 97 L332.4 96.5 L335.6 96.2 L338.8 96.1 L342.1 95.2 L345.3 94.2 L348.5 93.4 L355 92.3 L358.2 91.6 L361.4 91.3 L364.6 90.8 L367.9 90 L371.1 89.7 L374.3 89.6 L377.5 84.3 L380.8 82.9 L384 82" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="384" cy="82" r="4" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
 <line x1="408" x2="422" y1="64" y2="64" stroke="#1baf7a" stroke-width="2" stroke-linecap="round"/>
 <text x="428" y="68" font-size="12" fill="#59636e">Dock</text>
-<text x="408" y="106" font-size="30" fill="#1f2328" font-weight="600">516</text>
-<text x="408" y="128" font-size="12" fill="#1a7f37">+80 in 7 days</text>
-<path d="M476 108 L479.2 107.4 L482.5 106.4 L485.7 106.2 L488.9 105.8 L492.1 105.6 L495.4 103 L498.6 101.9 L501.8 98.5 L508.3 98.3 L511.5 97.9 L514.7 97.4 L517.9 97 L521.2 95.7 L524.4 95.2 L527.6 95 L530.8 94.6 L534.1 94.6 L537.3 93 L540.5 92 L543.7 91.6 L550.2 90.9 L553.4 90.5 L556.6 90.2 L559.9 89.6 L563.1 89.2 L566.3 88.9 L569.5 88.9 L572.8 83.2 L576 82" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="408" y="106" font-size="30" fill="#1f2328" font-weight="600">522</text>
+<text x="408" y="128" font-size="12" fill="#1a7f37">+84 in 7 days</text>
+<path d="M476 108 L479.2 107 L482.5 106.8 L485.7 106.4 L488.9 106.2 L492.1 103.7 L495.4 102.5 L498.6 99.1 L505 98.9 L508.3 98.5 L511.5 98.1 L514.7 97.6 L517.9 96.4 L521.2 95.8 L524.4 95.6 L527.6 95.2 L530.8 95.2 L534.1 93.6 L537.3 92.7 L540.5 92.3 L547 91.5 L550.2 91.1 L553.4 90.9 L556.6 90.2 L559.9 89.8 L563.1 89.5 L566.3 89.5 L569.5 83.8 L572.8 82.6 L576 82" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="576" cy="82" r="4" fill="#1baf7a" stroke="#ffffff" stroke-width="2"/>
 <line x1="600" x2="614" y1="64" y2="64" stroke="#eda100" stroke-width="2" stroke-linecap="round"/>
 <text x="620" y="68" font-size="12" fill="#59636e">Sound &amp; camera</text>
-<text x="600" y="106" font-size="30" fill="#1f2328" font-weight="600">1,054</text>
-<text x="600" y="128" font-size="12" fill="#1a7f37">+212 in 7 days</text>
-<path d="M704 108 L706.1 107.7 L708.1 105.9 L710.2 105.4 L712.3 104.9 L714.3 104.5 L716.4 101.9 L718.5 100.9 L720.5 98.7 L724.6 98.3 L726.7 98 L728.8 97.6 L730.8 96.9 L732.9 96.3 L735 95.6 L737 94.9 L739.1 94.5 L741.2 94.2 L743.2 93.3 L745.3 92.6 L747.4 92.2 L751.5 91.5 L753.5 90.9 L755.6 90.3 L757.7 90.1 L759.7 88.8 L761.8 88.7 L763.9 88.5 L765.9 83.4 L768 82" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="600" y="106" font-size="30" fill="#1f2328" font-weight="600">1,080</text>
+<text x="600" y="128" font-size="12" fill="#1a7f37">+225 in 7 days</text>
+<path d="M704 108 L706.1 106.2 L708.1 105.8 L710.2 105.3 L712.3 104.8 L714.3 102.4 L716.4 101.4 L718.5 99.2 L722.6 98.8 L724.6 98.5 L726.7 98.2 L728.8 97.5 L730.8 97 L732.9 96.3 L735 95.6 L737 95.2 L739.1 94.9 L741.2 94 L743.2 93.3 L745.3 92.9 L749.4 92.3 L751.5 91.7 L753.5 91.1 L755.6 90.9 L757.7 89.6 L759.7 89.6 L761.8 89.4 L763.9 84.4 L765.9 83.1 L768 82" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="768" cy="82" r="4" fill="#eda100" stroke="#ffffff" stroke-width="2"/>
 <text x="24" y="162" font-size="11" fill="#6e7781">Zip downloads from GitHub releases: installs and updates. The starter set and manifest lookups are left out.</text>
 </svg>
